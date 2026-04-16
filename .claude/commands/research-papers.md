@@ -79,26 +79,33 @@ mv /home/irteam/sw/research_hub/research/topics/.pending.topic.json \
 
 If the rename fails because `.pending.topic.json` is missing, this is only expected when Step 1.5 was skipped via `--slug <existing>` with a pre-existing `<slug>.topic.json`. In that case, proceed using the existing spec. Any other missing-file case is a bug — stop and report.
 
-## Step 3 — Phase A: delegate to orchestrator
+## Step 3 — Phase A: dispatch paper-hunter in plan-only mode
 
-Dispatch the `orchestrator` agent with:
+Dispatch the `paper-hunter` agent with `run_in_background: true` and the following prompt fields:
 
-- stage: `papers`
-- slug: (from script output)
-- stage_version: (from script output)
-- plan_dir: (from script output)
-- topic_spec: `research/topics/<slug>.topic.json` (canonical — consumed by paper-hunter A-1 and paper-triage A-2)
-- topic (legacy fallback): $ARGUMENTS (raw user string, used only if orchestrator cannot find the spec)
+- `mode: plan-only`
+- `stage: papers`
+- `slug: <slug-from-stage-enter>`
+- `stage_version: <from-stage-enter>`
+- `plan_dir: research/plans/papers/<slug>/v<N>/`
+- `topic_spec: research/topics/<slug>.topic.json` (canonical)
+- `raw_topic: $ARGUMENTS` (legacy fallback)
 
-Orchestrator MUST produce `research/plans/papers/<slug>/v<N>/PLAN.md` via the paper-hunter agent (planning-only mode — no downloads yet). It MUST include:
+Wait for the background agent to complete via task-notification. Then verify:
 
-- venues/years/keywords/max-per-venue/triage-threshold
+```bash
+test -f /home/irteam/sw/research_hub/research/plans/papers/<slug>/v<N>/PLAN.md \
+    || { echo "paper-hunter plan-only did not emit PLAN.md"; exit 4; }
+```
+
+The PLAN.md must include:
+- venues / years / keyword groups / `max-per-venue-year` / triage threshold
 - expected collected count
 - RAG reindex flag
-- `include_arxiv: true/false` (true only if the raw `$ARGUMENTS` contained `--include-arxiv`). This flag is propagated verbatim to `hunt.py --include-arxiv` in Phase C. When false, hunt.py restricts itself to the 6-venue whitelist (NeurIPS/AAAI/ICLR/ICML/ACL/EMNLP) and drops any etc emissions.
-- `⚠ Prerequisite Missing` block if `papers/vector_db/` is empty and this would create an unusually isolated corpus
+- `include_arxiv: true/false` (true iff `$ARGUMENTS` contained `--include-arxiv`)
+- `⚠ Prerequisite Missing` block if `papers/vector_db/` is empty
 
-When orchestrator returns, inner_phase must be `A`. DO NOT self-advance to B or C.
+Do NOT self-advance to Phase B or C.
 
 ## Step 4 — Present PLAN and wait for user
 
@@ -110,27 +117,82 @@ Print:
 
 **Hard stop here.** Do not call `stage-advance --to C` without an explicit trigger phrase from the user.
 
-## Step 5 — Phase B + C (after trigger)
+## Step 5 — Phase B: user alignment and trigger gate
 
-When the user responds with feedback:
-- If it matches the trigger whitelist (`구현해줘`, `proceed`, etc.), run:
+When the user responds after Step 4:
+
+- If their phrase is whitelisted (check via `python3 /home/irteam/sw/research_hub/.claude/scripts/loop_state.py trigger-check "<phrase>"`), advance the loop state:
   ```bash
   python3 /home/irteam/sw/research_hub/.claude/scripts/loop_state.py stage-advance --to B
   python3 /home/irteam/sw/research_hub/.claude/scripts/loop_state.py stage-advance --to C --trigger "<their phrase>"
   ```
-  Then re-dispatch the orchestrator for Phase C execution (`A-1 → A-2 → A-3 → A-4` blocking sequential).
-- Otherwise, treat as feedback: re-dispatch orchestrator to rewrite PLAN.md in place (same `v<N>/`), then return to Step 4.
+  Then continue to Step 6.
+- Otherwise, treat the message as feedback: re-dispatch `paper-hunter` in `mode=plan-only` to rewrite PLAN.md in the same `v<N>/` directory, then return to Step 4.
 
-The trigger whitelist is enforced by `loop_state.py` — if the phrase is wrong, `stage-advance --to C` exits 2 with an error listing the allowed phrases.
+## Step 6 — Phase C: main session dispatches the 4 sub-phases sequentially
 
-## Step 6 — Completion
+The main session owns the chain. For each of A-1, A-2, A-3, A-4, dispatch one Agent with `run_in_background: true`, wait for task-notification, verify the expected artifact exists, then `stage-advance --to <next-subphase>` before dispatching the next.
 
-After orchestrator reports all sub-phases done, it must:
-1. Generate payload JSON for `.claude/scripts/report_builder.py`.
-2. Call `report_builder.py --payload <tmp.json>` to write `Report.md` + `Report.slides.md`.
-3. Call `python3 .../loop_state.py stage-complete` → `loop_state.json.stage == "idle"`.
+**A-1 — paper-hunter (execute)**
 
-Print the final message per `stage-gate.md` §4.5:
+Dispatch `paper-hunter` with:
+- `run_in_background: true`
+- `mode: execute`
+- `stage: papers`, `slug`, `stage_version`, `plan_dir`
+- `topic_spec: research/topics/<slug>.topic.json`
+
+After task-notification, verify at least one `papers/metadata/**/<slug>.raw.md` exists (via Glob). Advance:
+```bash
+python3 .../loop_state.py stage-advance --to A-2
+```
+
+**A-2 — paper-triage**
+
+Dispatch `paper-triage` with:
+- `run_in_background: true`
+- `stage: papers`, `slug`, `stage_version`
+- `topic_spec: research/topics/<slug>.topic.json`
+
+After task-notification, verify `papers/triage/<slug>.triage.jsonl` exists. Advance to A-3.
+
+**A-3 — paper-summarizer**
+
+Dispatch `paper-summarizer` with:
+- `run_in_background: true`
+- `stage: papers`, `slug`, `stage_version`
+- the filtered subset from A-2
+
+After task-notification, verify new files exist under `papers/marp-summary/**/` (via Glob, comparing against a pre-dispatch snapshot). Advance to A-4.
+
+**A-4 — rag-curator**
+
+Dispatch `rag-curator` with:
+- `run_in_background: true`
+- `stage: papers`, `slug`, `stage_version`
+
+After task-notification, verify `papers/vector_db/manifest.json` updated (mtime newer than start of A-4) and that `rag_indexed_papers` count in `research/loop_state.kg.json` increased.
+
+**User-interrupt handling**: If the user sends a message mid-chain, the currently-running Agent is NOT cancelled (every dispatch is `run_in_background: true`). Dialogue with the user, optionally read the in-progress artifact, and decide whether to (a) wait for the current sub-phase to finish then stop, (b) continue, or (c) abort. Do not dispatch the next sub-phase without intent.
+
+## Step 7 — Completion
+
+After Phase C chain completes, the main session calls `report_builder.py` directly:
+
+```bash
+python3 /home/irteam/sw/research_hub/.claude/scripts/report_builder.py \
+    --payload <tmp.json>
+```
+
+The payload JSON is built in the main session by aggregating the A-1..A-4 artifact summaries. Writes `Report.md` + `Report.slides.md` under `research/reports/papers/<slug>/v<N>/`.
+
+Then call:
+```bash
+python3 /home/irteam/sw/research_hub/.claude/scripts/loop_state.py stage-complete
+```
+
+`phase_advance_check.sh` (hook) blocks `stage-complete` if either Report file is missing.
+
+Print the final message:
 - Report.md + Report.slides.md absolute paths
 - Success criteria ✓/✗/NA
 - Artifact path list
