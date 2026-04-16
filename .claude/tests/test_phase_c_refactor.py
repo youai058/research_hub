@@ -158,5 +158,65 @@ class DocsAgentCountConsistent(unittest.TestCase):
         )
 
 
+class TokenOptimizationContract(unittest.TestCase):
+    """Lock in the paper-summarizer token-optimization file contracts.
+
+    These assertions pin the tokens that must appear in the stage command,
+    agent, and skill after the 2026-04-17 optimization is applied. They
+    guard against accidental rollback of the batch_paths / cache_gate
+    / kg_skeleton wiring.
+    """
+
+    def test_research_papers_contains_cache_gate(self):
+        text = (COMMANDS / "research-papers.md").read_text(encoding="utf-8")
+        self.assertIn("cache_gate.py", text,
+                      "research-papers.md §Step 6 A-3 must invoke cache_gate.py")
+
+    def test_research_papers_contains_chunk_helper(self):
+        text = (COMMANDS / "research-papers.md").read_text(encoding="utf-8")
+        self.assertIn("chunk_helper", text,
+                      "research-papers.md §Step 6 A-3 must reference chunk_helper")
+
+    def test_research_papers_contains_batch_paths(self):
+        text = (COMMANDS / "research-papers.md").read_text(encoding="utf-8")
+        self.assertIn("batch_paths", text,
+                      "research-papers.md §Step 6 A-3 must pass batch_paths to the agent")
+
+    def test_paper_summarizer_agent_accepts_batch_paths(self):
+        text = (AGENTS / "paper-summarizer.md").read_text(encoding="utf-8")
+        self.assertIn("batch_paths", text,
+                      "paper-summarizer agent must declare batch_paths input")
+        self.assertIn("source_digest_sha256", text,
+                      "paper-summarizer must write source_digest_sha256 to summary frontmatter")
+        self.assertIn("kg_skeleton.py", text,
+                      "paper-summarizer must invoke kg_skeleton.py")
+
+    def test_paper_summarize_skill_has_cache_recheck(self):
+        text = (SKILLS / "paper-summarize" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("cache_gate", text,
+                      "paper-summarize SKILL.md must reference cache_gate in Step 2.0")
+        self.assertIn("kg_skeleton", text,
+                      "paper-summarize SKILL.md must reference kg_skeleton in Step 2f")
+
+    def test_gemini_digest_at_prompt_v7(self):
+        text = (SKILLS / "paper-summarize" / "scripts" / "gemini_digest.py").read_text(encoding="utf-8")
+        self.assertIn('PROMPT_VERSION = "v7"', text,
+                      "gemini_digest.py PROMPT_VERSION must be v7")
+        self.assertIn("## Entities", text,
+                      "gemini_digest.py DIGEST_PROMPT must instruct Gemini to emit ## Entities block")
+
+    def test_cache_gate_script_exists(self):
+        p = SKILLS / "paper-summarize" / "scripts" / "cache_gate.py"
+        self.assertTrue(p.exists(), f"{p} missing")
+
+    def test_kg_skeleton_script_exists(self):
+        p = SKILLS / "paper-summarize" / "scripts" / "kg_skeleton.py"
+        self.assertTrue(p.exists(), f"{p} missing")
+
+    def test_chunk_helper_script_exists(self):
+        p = REPO / ".claude" / "scripts" / "chunk_helper.py"
+        self.assertTrue(p.exists(), f"{p} missing")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
