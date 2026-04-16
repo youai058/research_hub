@@ -73,14 +73,14 @@ Step 7  Bash(report_builder.py) + Bash(stage-complete)      [main session]
 
 ### 2.2 Files to rewrite
 
-Four stage command skills adopt the 7-step main-session-owned flow:
+Four stage slash-command definitions adopt the main-session-owned flow:
 
-- `.claude/skills/research-papers/SKILL.md` — 7 steps including topic-refine + 4-agent C chain
-- `.claude/skills/research-qa/SKILL.md` — 6 steps (no topic-refine); C chain = B-1 → B-2
-- `.claude/skills/research-experiments/SKILL.md` — 6 steps; C chain = E-1 → E-2 → E-3
-- `.claude/skills/research-analyze/SKILL.md` — 6 steps; C chain = F-1 → F-2
+- `.claude/commands/research-papers.md` — 7 steps including topic-refine + 4-agent C chain
+- `.claude/commands/research-qa.md` — 6 steps (no topic-refine); C chain = B-1 → B-2
+- `.claude/commands/research-experiments.md` — 6 steps; C chain = E-1 → E-2 → E-3
+- `.claude/commands/research-analyze.md` — 6 steps; C chain = F-1 → F-2
 
-Each skill explicitly states `bg=true` for all Phase A / Phase C Agent dispatches.
+Each command explicitly states `bg=true` for all Phase A / Phase C Agent dispatches.
 
 ### 2.3 Files to edit
 
