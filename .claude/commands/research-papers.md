@@ -188,26 +188,91 @@ Advance to A-3.
 
 **A-3 — paper-summarizer**
 
-Before dispatch, snapshot the current Marp summary file count:
+A-3 now runs in three phases: (1) classify accepted papers via cache_gate.py, (2) chunk the stale+miss set into batches of 5, (3) dispatch paper-summarizer sequentially with `run_in_background: true` for each batch.
 
 ```bash
+# --- Phase 1: snapshot + cache classification ---
 PRE_A3_SUMMARY_COUNT=$(find papers/marp-summary -name '*.md' 2>/dev/null | wc -l)
+CACHE_OUT=$(mktemp --suffix=.json)
+
+# ACCEPTED_PATHS is a bash array of absolute raw.md paths from A-2's return body.
+# Build it by splitting the agent return body on newlines (one path per line).
+python3 /home/irteam/sw/research_hub/.claude/skills/paper-summarize/scripts/cache_gate.py \
+    --paths "${ACCEPTED_PATHS[@]}" \
+    --out "$CACHE_OUT"
+
+HITS_N=$(python3 -c "import json, sys; print(len(json.load(open('$CACHE_OUT'))['hits']))")
+STALE_N=$(python3 -c "import json, sys; print(len(json.load(open('$CACHE_OUT'))['stale']))")
+MISS_N=$(python3 -c "import json, sys; print(len(json.load(open('$CACHE_OUT'))['misses']))")
+echo "[A-3 cache] hits=$HITS_N stale=$STALE_N misses=$MISS_N"
+
+# TO_RUN = stale + misses (absolute raw.md paths, as JSON list)
+TO_RUN_JSON=$(python3 -c "
+import json, sys
+d = json.load(open('$CACHE_OUT'))
+print(json.dumps(d['stale'] + d['misses']))
+")
+TO_RUN_COUNT=$(python3 -c "import json, sys; print(len(json.loads('$TO_RUN_JSON')))")
+
+if [ "$TO_RUN_COUNT" -eq 0 ]; then
+  echo "[A-3] fully cached — no dispatch needed"
+else
+  # --- Phase 2: chunk into B=5 batches ---
+  BATCHES_JSON=$(python3 -c "
+import json, sys
+sys.path.insert(0, '/home/irteam/sw/research_hub/.claude/scripts')
+from chunk_helper import chunk_paths
+print(json.dumps(chunk_paths(json.loads('$TO_RUN_JSON'), batch_size=5)))
+")
+  N_BATCHES=$(python3 -c "import json; print(len(json.loads('$BATCHES_JSON')))")
+  echo "[A-3] chunked $TO_RUN_COUNT papers into $N_BATCHES batches of ≤5"
+fi
 ```
 
-Dispatch `paper-summarizer` with:
-- `run_in_background: true`
-- `stage: papers`, `slug`, `stage_version`
-- `accepted_paths: <return body from A-2>` (the filtered subset)
+**Phase 3 — sequential dispatch (main session, one Agent call per batch):**
 
-After task-notification, verify that new summary files exist:
+For each batch index `i ∈ [0, N_BATCHES)`:
+
+1. Compute `PRE_BATCH_COUNT = find papers/marp-summary -name '*.md' | wc -l`.
+2. Extract the i-th batch as a JSON list: `BATCH_I=$(python3 -c "import json; print(json.dumps(json.loads('$BATCHES_JSON')[$i]))")`.
+3. Dispatch the agent:
+
+   ```
+   Agent(
+     subagent_type: "paper-summarizer",
+     run_in_background: true,
+     prompt: {
+       stage: papers,
+       slug: <slug>,
+       stage_version: <N>,
+       batch_paths: <BATCH_I as JSON array>,
+     }
+   )
+   ```
+
+4. Wait for task-notification.
+5. Compute `POST_BATCH_COUNT = find papers/marp-summary -name '*.md' | wc -l`.
+6. Compute `BATCH_SIZE = jq 'length' <<< "$BATCH_I"`.
+7. **If `POST_BATCH_COUNT - PRE_BATCH_COUNT != BATCH_SIZE`**: FAIL FAST. Do not dispatch subsequent batches. Surface the shortfall to the user with the list of paths in the failed batch, exit 9.
+8. Otherwise continue to batch `i+1`.
+
+After all batches complete:
 
 ```bash
 POST_A3_SUMMARY_COUNT=$(find papers/marp-summary -name '*.md' 2>/dev/null | wc -l)
-test "$POST_A3_SUMMARY_COUNT" -gt "$PRE_A3_SUMMARY_COUNT" \
-    || { echo "paper-summarizer did not emit any new summaries"; exit 8; }
+DELTA=$((POST_A3_SUMMARY_COUNT - PRE_A3_SUMMARY_COUNT))
+if [ "$DELTA" -ne "$TO_RUN_COUNT" ]; then
+  echo "A-3 aggregate delta mismatch: got $DELTA, expected $TO_RUN_COUNT"
+  exit 9
+fi
 ```
 
-Advance to A-4.
+Advance to A-4:
+```bash
+python3 .../loop_state.py stage-advance --to A-4
+```
+
+**User-interrupt handling within A-3**: because each batch is a single `run_in_background: true` Agent call, a user mid-batch message does not cancel the batch. Between batches, if the user has intervened, dialogue first and only dispatch batch `i+1` with the user's intent.
 
 **A-4 — rag-curator**
 
