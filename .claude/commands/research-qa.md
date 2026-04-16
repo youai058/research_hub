@@ -87,6 +87,8 @@ When the user responds:
 
 **How to read these dispatch specs**: each bulleted block below is the payload for an `Agent(subagent_type: "<agent-name>", run_in_background: true, prompt: "...")` call. Fields under the bullets become `key: value` lines inside the prompt body; `run_in_background: true` is an Agent-tool parameter (not a prompt field); `subagent_type` is implied by the sub-phase header (B-1 → `answer-formulator`, B-2 → `critic` **and** `codex-reviewer` in parallel).
 
+> Throughout Step 6, the literal string `<slug>` in shell commands is a placeholder — substitute the actual slug value returned by `stage-enter` before executing. It is NOT a shell variable.
+
 The main session owns the chain. For B-1 and B-2, dispatch as described, wait for task-notification(s), verify the expected artifact(s) exist, then `stage-advance --to <next-subphase>` before the next dispatch.
 
 **B-1 — answer-formulator (execute)**
@@ -147,7 +149,13 @@ test "$POST_B2_CODEX_COUNT" -gt "$PRE_B2_CODEX_COUNT" \
     || { echo "codex-reviewer did not emit a review file"; exit 11; }
 ```
 
-**Stop rule (CLAUDE.md §4.5)**: if `research/critiques/<slug>.md` indicates **0 passing Evidence** (i.e. every Evidence fails Grounding≥3 AND Support≥3 AND Verifiability≥3), the main session may re-dispatch B-1 with the critic's feedback attached as `revision_seed`, then re-run B-2. **Abort after 3 consecutive zero-pass cycles** and flag the question as unanswerable with the current corpus; cycle count is tracked across `stage_version` bumps (no new loop-state field needed — count prior qa `stage_version`s for this slug). Do not encode the retry loop inline; the main session decides per cycle.
+**Stop rule (CLAUDE.md §4.5)**:
+
+*Pass-count contract*: The critic MUST emit a frontmatter field `pass_count: <int>` (number of Evidence that passed Grounding≥3 AND Support≥3 AND Verifiability≥3) at the top of `research/critiques/<slug>.md`. The main session reads that field after task-notification to decide whether to re-dispatch B-1 or proceed to report.
+
+*Zero-pass retry*: if `pass_count: 0`, the main session may re-dispatch B-1 with the critic's feedback attached as `revision_seed`, then re-run B-2.
+
+*Consecutive zero-pass counter*: Track consecutive zero-pass cycles in the main session's local reasoning, not in loop_state. Each time B-2 returns `pass_count: 0`, increment a local counter and re-dispatch B-1 with the critic feedback attached. If the counter reaches 3, abort per CLAUDE.md §4.5 (do not call `stage-complete`) and flag the question as unanswerable with the current corpus. Any non-zero `pass_count` resets the counter. This counter is session-local and does NOT survive a session restart — on restart the counter starts at 0 again, which is the desired behavior (restart = fresh attempt). Do not encode the retry loop inline; the main session decides per cycle.
 
 **User-interrupt handling**: If the user sends a message mid-chain, the currently-running Agent is NOT cancelled (every dispatch is `run_in_background: true`). Dialogue with the user, optionally read the in-progress artifact, and decide whether to (a) wait for the current sub-phase to finish then stop, (b) continue, or (c) abort. Do not dispatch the next sub-phase without intent.
 
