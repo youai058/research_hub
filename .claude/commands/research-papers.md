@@ -197,6 +197,15 @@ CACHE_OUT=$(mktemp --suffix=.json)
 
 # ACCEPTED_PATHS is a bash array of absolute raw.md paths from A-2's return body.
 # Build it by splitting the agent return body on newlines (one path per line).
+# Guard against empty array: A-2 may legitimately return 0 accepted papers
+# (tight triage threshold or narrow topic). Skip A-3 gracefully in that case.
+if [ "${#ACCEPTED_PATHS[@]}" -eq 0 ]; then
+  echo "[A-3] no accepted papers from A-2 — skipping summarizer dispatch"
+  python3 /home/irteam/sw/research_hub/.claude/scripts/loop_state.py stage-advance --to A-4
+  # (skip the rest of Phase 1/2/3; A-4 proceeds on whatever papers already exist)
+  return 0 2>/dev/null || exit 0
+fi
+
 python3 /home/irteam/sw/research_hub/.claude/skills/paper-summarize/scripts/cache_gate.py \
     --paths "${ACCEPTED_PATHS[@]}" \
     --out "$CACHE_OUT"
