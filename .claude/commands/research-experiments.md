@@ -99,6 +99,7 @@ Dispatch `code-implementer` with:
 - `stage: experiments`, `slug`, `stage_version`, `plan_dir`
 - `plan_path: research/plans/experiments/<slug>/v<N>/PLAN.md`
 - `evidence_ids: <EVIDENCE_IDS>` (comma-separated, for IMPL_MAP 3-way mapping enforcement)
+- `codex_feedback: <REVIEW_PATH>` *(optional — populated only on retry after E-3 reject so code-implementer can read the adversarial review)*
 
 The agent reads PLAN.md, produces `experiments/<slug>/code/` modules + `configs/` + `run.sh` + `IMPL_MAP.md` (Evidence↔Experiment↔Code 3-way mapping), and implements `decide_verdict()` using the PLAN's Expected Under / If Wrong numeric thresholds verbatim.
 
@@ -157,12 +158,6 @@ python3 /home/irteam/sw/research_hub/.claude/scripts/loop_state.py stage-advance
 
 `codex-reviewer` emits `research/reviews/experiments_<slug>_codex_review.md` with a YAML frontmatter `verdict: approve|approve_with_revisions|reject` field (mandatory — see `.claude/agents/codex-reviewer.md` "Frontmatter verdict contract"). The main session parses that frontmatter to decide whether to advance to report or re-dispatch E-1.
 
-Before dispatch, snapshot the review directory:
-
-```bash
-PRE_E3_REVIEW_COUNT=$(find /home/irteam/sw/research_hub/research/reviews -name "experiments_<slug>_codex_review.md" 2>/dev/null | wc -l)
-```
-
 Dispatch `codex-reviewer` with:
 - `run_in_background: true`
 - `phase: E-3`
@@ -178,11 +173,29 @@ test -f "$REVIEW_PATH" \
     || { echo "codex-reviewer did not emit a review file at $REVIEW_PATH"; exit 14; }
 VERDICT=$(awk '/^---$/{c++;next} c==1 && /^verdict:/{print $2; exit}' "$REVIEW_PATH")
 echo "E-3 verdict: $VERDICT"
+
+case "$VERDICT" in
+    approve|approve_with_revisions)
+        # pass — advance to Step 7 (report generation). `approve_with_revisions`
+        # is treated as `approve` for gating; surface the issues list to the
+        # user in the final Step 7 output.
+        ;;
+    reject)
+        # handle reject per Stop rule below (increment reject counter, re-dispatch E-1 or abort)
+        :
+        ;;
+    *)
+        # Fail closed: missing frontmatter, typo (e.g. `conditional_approve`), or
+        # non-compliant output from codex-reviewer must NOT be silently treated
+        # as approve. Exit 14 is reused because the review file is present-but-
+        # unusable, which falls under "E-3 review-file issue".
+        echo "E-3 verdict missing or unrecognized: '$VERDICT' (review file may lack frontmatter)"
+        exit 14
+        ;;
+esac
 ```
 
 **Stop rule (CLAUDE.md §4.5)**: If `VERDICT == "reject"`, re-dispatch E-1 with `codex_feedback: <REVIEW_PATH>` attached so `code-implementer` can read the review issues and revise. Track consecutive rejects in the main session's local reasoning. After a revised E-1 run, re-run E-2 then E-3. If E-3 rejects a second consecutive time within the same `stage_version`, abort per CLAUDE.md §4.5 (do not call `stage-complete`) and surface the review file to the user. Any `approve` / `approve_with_revisions` verdict resets the counter and advances to Step 7. This counter is session-local.
-
-`approve_with_revisions` is treated as `approve` for gating; surface the issues list to the user in the final Step 7 output.
 
 **User-interrupt handling**: If the user sends a message mid-chain, the currently-running Agent is NOT cancelled (every dispatch is `run_in_background: true`). Dialogue with the user, optionally read the in-progress artifact, and decide whether to (a) wait for the current sub-phase to finish then stop, (b) continue, or (c) abort. Do not dispatch the next sub-phase without intent.
 
