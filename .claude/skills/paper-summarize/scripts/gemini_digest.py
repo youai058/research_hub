@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -611,7 +612,7 @@ def _extract_entities(body: str) -> dict[str, list[str]]:
         "metrics": [],
     }
     block_match = re.search(
-        r"^##\s+Entities\s*$(.*?)^#",
+        r"^##\s+Entities\s*$\n(.*?)(?=^#|\Z)",
         body,
         flags=re.MULTILINE | re.DOTALL,
     )
@@ -683,8 +684,20 @@ def _write_digest(
         f"key_figure_path: {_yaml_str(primary['path'] if primary else None)}",
     ]
     authors_raw = meta.get("authors", "")
-    # meta["authors"] is typically a quoted CSV string in raw.md; split conservatively.
-    authors = [a.strip() for a in authors_raw.split(",") if a.strip()] if isinstance(authors_raw, str) else []
+    authors: list[str] = []
+    if isinstance(authors_raw, list):
+        authors = [str(a).strip() for a in authors_raw if str(a).strip()]
+    elif isinstance(authors_raw, str):
+        s = authors_raw.strip()
+        if s.startswith("[") and s.endswith("]"):
+            try:
+                parsed = json.loads(s)
+                if isinstance(parsed, list):
+                    authors = [str(a).strip() for a in parsed if str(a).strip()]
+            except Exception:
+                pass
+        if not authors and s:
+            authors = [a.strip().strip('"\'') for a in s.split(",") if a.strip()]
     if authors:
         fm_lines.append("authors:")
         for a in authors:
