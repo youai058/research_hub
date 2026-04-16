@@ -146,7 +146,7 @@ Capture the exit code:
   - `Result` nodes (one per reported metric × method × dataset cell)
   - `MAKES_CLAIM` edges from `paper:<slug>` to each new `claim:<slug>#N`
   - `REPORTS_RESULT` edges from `paper:<slug>` to each new `result:<slug>#N`
-  - `EVIDENCED_BY` edges from claims to supporting results (must include `meta.polarity ∈ {support, contradict, mixed}`)
+  - `EVIDENCED_BY` edges from each supporting result back to the claim it evidences (i.e. `src=result:<slug>#M`, `dst=claim:<slug>#N`; must include `meta.polarity ∈ {support, contradict, mixed}`)
 
   Write the merged structure to `<slug>.kg.json` (not `.kg.skeleton.json`). Set `kg_skeleton_used: true` in the Marp frontmatter.
 
