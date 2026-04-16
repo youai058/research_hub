@@ -251,18 +251,34 @@ For each batch index `i ∈ [0, N_BATCHES)`:
    ```
 
 4. Wait for task-notification.
-5. Compute `POST_BATCH_COUNT = find papers/marp-summary -name '*.md' | wc -l`.
-6. Compute `BATCH_SIZE = jq 'length' <<< "$BATCH_I"`.
-7. **If `POST_BATCH_COUNT - PRE_BATCH_COUNT != BATCH_SIZE`**: FAIL FAST. Do not dispatch subsequent batches. Surface the shortfall to the user with the list of paths in the failed batch, exit 9.
-8. Otherwise continue to batch `i+1`.
+5. Re-classify the batch paths to verify every one now produces a fresh cached summary:
+   ```bash
+   VERIFY_OUT=$(mktemp --suffix=.json)
+   # Extract batch paths as newline-separated list for cache_gate --paths
+   BATCH_I_ARR=$(python3 -c "import json,sys; print('\n'.join(json.loads('$BATCH_I')))")
+   IFS=$'\n' read -r -d '' -a _BATCH_ARR < <(printf '%s\0' "$BATCH_I_ARR")
+   python3 /home/irteam/sw/research_hub/.claude/skills/paper-summarize/scripts/cache_gate.py \
+       --paths "${_BATCH_ARR[@]}" \
+       --out "$VERIFY_OUT"
+   VERIFY_HITS=$(python3 -c "import json; print(len(json.load(open('$VERIFY_OUT'))['hits']))")
+   BATCH_SIZE=$(python3 -c "import json; print(len(json.loads('$BATCH_I')))")
+   ```
+6. **If `VERIFY_HITS != BATCH_SIZE`**: FAIL FAST. Do not dispatch subsequent batches. Surface the stale/miss subset (from `$VERIFY_OUT`) to the user, exit 9.
+7. Otherwise continue to batch `i+1`.
 
 After all batches complete:
 
 ```bash
-POST_A3_SUMMARY_COUNT=$(find papers/marp-summary -name '*.md' 2>/dev/null | wc -l)
-DELTA=$((POST_A3_SUMMARY_COUNT - PRE_A3_SUMMARY_COUNT))
-if [ "$DELTA" -ne "$TO_RUN_COUNT" ]; then
-  echo "A-3 aggregate delta mismatch: got $DELTA, expected $TO_RUN_COUNT"
+# Re-classify the complete TO_RUN set; every path must be a hit.
+FINAL_OUT=$(mktemp --suffix=.json)
+TO_RUN_ARR=$(python3 -c "import json,sys; print('\n'.join(json.loads('$TO_RUN_JSON')))")
+IFS=$'\n' read -r -d '' -a _TO_RUN_ARR < <(printf '%s\0' "$TO_RUN_ARR")
+python3 /home/irteam/sw/research_hub/.claude/skills/paper-summarize/scripts/cache_gate.py \
+    --paths "${_TO_RUN_ARR[@]}" \
+    --out "$FINAL_OUT"
+FINAL_HITS=$(python3 -c "import json; print(len(json.load(open('$FINAL_OUT'))['hits']))")
+if [ "$FINAL_HITS" -ne "$TO_RUN_COUNT" ]; then
+  echo "A-3 aggregate verification mismatch: $FINAL_HITS/$TO_RUN_COUNT classified as cache hits"
   exit 9
 fi
 ```
