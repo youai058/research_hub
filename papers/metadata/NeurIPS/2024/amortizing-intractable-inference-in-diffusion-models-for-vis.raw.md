@@ -1,0 +1,33 @@
+---
+title: "Amortizing intractable inference in diffusion models for vision, language, and control"
+authors: ["Siddarth Venkatraman", "Moksh Jain", "Luca Scimeca", "Minsu Kim", "Marcin Sendera", "Mohsin Hasan", "Luke Rowe", "Sarthak Mittal", "Pablo Lemos", "Emmanuel Bengio", "Alexandre Adam", "Jarrid Rector-Brooks", "Yoshua Bengio", "Glen Berseth", "Nikolay Malkin"]
+venue: "NeurIPS"
+year: 2024
+venue_class: "whitelist"
+presentation_type: "poster"
+arxiv_id: ""
+openreview_id: "gVTkMsaaGI"
+anthology_id: ""
+pdf_url: "https://openreview.net/pdf/ec12f5f82914f460c8fdd9a06e22a48dfdf5cc47.pdf"
+published: "2024"
+categories: []
+keywords: ["diffusion", "inverse problems", "conditional generation", "language models", "infilling", "discrete diffusion", "offline RL", "planning", "GFlowNet"]
+venue_source: "openreview"
+hunter_fetched: "2026-04-16T21:25:32+09:00"
+---
+
+# Amortizing intractable inference in diffusion models for vision, language, and control
+
+## Abstract
+Diffusion models have emerged as effective distribution estimators in vision, language, and reinforcement learning, but their use as priors in downstream tasks poses an intractable posterior inference problem. This paper studies *amortized* sampling of the posterior over data, $\mathbf{x}\sim p^{\rm post}(\mathbf{x})\propto p(\mathbf{x})r(\mathbf{x})$, in a model that consists of a diffusion generative model prior $p(\mathbf{x})$ and a black-box constraint or likelihood function $r(\mathbf{x})$. We state and prove the asymptotic correctness of a data-free learning objective, *relative trajectory balance*, for training a diffusion model that samples from this posterior, a problem that existing methods solve only approximately or in restricted cases. Relative trajectory balance arises from the generative flow network perspective on diffusion models, which allows the use of deep reinforcement learning techniques to improve mode coverage. Experiments illustrate the broad potential of unbiased inference of arbitrary posteriors under diffusion priors: in vision (classifier guidance), language (infilling under a discrete diffusion LLM), and multimodal data (text-to-image generation). Beyond generative modeling, we apply relative trajectory balance to the problem of continuous control with a score-based behavior prior, achieving state-of-the-art results on benchmarks in offline reinforcement learning. Code is available at [this link](https://github.com/GFNOrg/diffusion-finetuning).
+
+## Metadata
+- venue: NeurIPS
+- year: 2024
+- authors: Siddarth Venkatraman, Moksh Jain, Luca Scimeca, Minsu Kim, Marcin Sendera, Mohsin Hasan, Luke Rowe, Sarthak Mittal, Pablo Lemos, Emmanuel Bengio, Alexandre Adam, Jarrid Rector-Brooks, Yoshua Bengio, Glen Berseth, Nikolay Malkin
+- arxiv_id: 
+- openreview_id: gVTkMsaaGI
+- anthology_id: 
+- pdf_url: https://openreview.net/pdf/ec12f5f82914f460c8fdd9a06e22a48dfdf5cc47.pdf
+- published: 2024
+- keywords: diffusion, inverse problems, conditional generation, language models, infilling, discrete diffusion, offline RL, planning, GFlowNet

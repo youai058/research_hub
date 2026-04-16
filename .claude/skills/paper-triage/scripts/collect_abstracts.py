@@ -48,6 +48,7 @@ def extract(path: Path) -> dict | None:
         "venue": fm.get("venue", ""),
         "year": fm.get("year", ""),
         "venue_class": fm.get("venue_class", ""),
+        "presentation_type": fm.get("presentation_type", ""),
         "published": fm.get("published", ""),
         "categories": fm.get("categories", []) or [],
     }
@@ -61,6 +62,8 @@ def main() -> int:
                     help="Glob pattern relative to --root")
     ap.add_argument("--chunk", type=int, default=0,
                     help="Emit one JSON array per N items (0=single array)")
+    ap.add_argument("-o", "--output", default=None,
+                    help="Write JSON to this file instead of stdout (creates parent dirs)")
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
@@ -76,11 +79,22 @@ def main() -> int:
         rec["path"] = str(p.relative_to(root))
         items.append(rec)
 
+    # Build output text
     if args.chunk > 0:
-        for i in range(0, len(items), args.chunk):
-            print(json.dumps(items[i:i + args.chunk], ensure_ascii=False))
+        lines = [json.dumps(items[i:i + args.chunk], ensure_ascii=False)
+                 for i in range(0, len(items), args.chunk)]
+        output_text = "\n".join(lines) + "\n"
     else:
-        print(json.dumps(items, ensure_ascii=False, indent=2))
+        output_text = json.dumps(items, ensure_ascii=False, indent=2) + "\n"
+
+    if args.output:
+        out_path = Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(output_text, encoding="utf-8")
+        print(str(out_path), end="")  # stdout: written path for callers
+    else:
+        print(output_text, end="")
+
     print(f"[collect_abstracts] emitted={len(items)} skipped={skipped}",
           file=sys.stderr)
     return 0

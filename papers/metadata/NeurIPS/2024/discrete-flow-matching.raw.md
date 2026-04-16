@@ -1,0 +1,33 @@
+---
+title: "Discrete Flow Matching"
+authors: ["Itai Gat", "Tal Remez", "Neta Shaul", "Felix Kreuk", "Ricky T. Q. Chen", "Gabriel Synnaeve", "Yossi Adi", "Yaron Lipman"]
+venue: "NeurIPS"
+year: 2024
+venue_class: "whitelist"
+presentation_type: "spotlight"
+arxiv_id: ""
+openreview_id: "GTDKo3Sv9p"
+anthology_id: ""
+pdf_url: "https://openreview.net/pdf/a34963d87a6b108de57725388e3e3c36c0fce033.pdf"
+published: "2024"
+categories: []
+keywords: ["Language modeling", "Flow matching", "Diffusion models"]
+venue_source: "openreview"
+hunter_fetched: "2026-04-16T21:25:31+09:00"
+---
+
+# Discrete Flow Matching
+
+## Abstract
+Despite Flow Matching and diffusion models having emerged as powerful generative paradigms for continuous variables such as images and videos, their application to high-dimensional discrete data, such as language, is still limited.  In this work, we present Discrete Flow Matching, a novel discrete flow paradigm designed specifically for generating discrete data.  Discrete Flow Matching offers several key contributions:  (i) it works with a general family of probability paths interpolating between source and target distributions; (ii) it allows for a generic formula for sampling from these probability paths using learned posteriors such as the probability denoiser ($x$-prediction) and noise-prediction ($\epsilon$-prediction); (iii) practically, focusing on specific probability paths defined with different schedulers improves generative perplexity compared to previous discrete diffusion and flow models; and (iv) by scaling Discrete Flow Matching models up to 1.7B parameters, we reach 6.7% Pass@1 and 13.4% Pass@10 on HumanEval and 6.7% Pass@1 and 20.6% Pass@10 on 1-shot MBPP coding benchmarks. Our approach is capable of generating high-quality discrete data in a non-autoregressive fashion, significantly closing the gap between autoregressive models and discrete flow models.
+
+## Metadata
+- venue: NeurIPS
+- year: 2024
+- authors: Itai Gat, Tal Remez, Neta Shaul, Felix Kreuk, Ricky T. Q. Chen, Gabriel Synnaeve, Yossi Adi, Yaron Lipman
+- arxiv_id: 
+- openreview_id: GTDKo3Sv9p
+- anthology_id: 
+- pdf_url: https://openreview.net/pdf/a34963d87a6b108de57725388e3e3c36c0fce033.pdf
+- published: 2024
+- keywords: Language modeling, Flow matching, Diffusion models

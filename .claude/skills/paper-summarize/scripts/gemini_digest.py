@@ -167,7 +167,7 @@ def _download(url: str, dst: Path, timeout: int = 120) -> bool:
         req = urllib.request.Request(
             url,
             headers={
-                "User-Agent": "research_hub/gemini_digest.py (+paper-summarize)"
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
             },
         )
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -198,8 +198,12 @@ def _ensure_pdf(meta: dict, cache_path: Path, force: bool) -> Optional[Path]:
     anthology_id = meta.get("anthology_id") or ""
     cvf_url = meta.get("cvf_url") or ""
 
+    openreview_id = meta.get("openreview_id") or ""
     if pdf_url:
         candidates.append(pdf_url)
+    # OpenReview ?id= URL often works when hash-based URL is 403
+    if openreview_id:
+        candidates.append(f"https://openreview.net/pdf?id={openreview_id}")
     if arxiv_id:
         candidates.append(f"https://arxiv.org/pdf/{arxiv_id}.pdf")
     if anthology_id:
@@ -294,6 +298,7 @@ def _digest_cache_valid(digest_path: Path, pdf_sha: str) -> bool:
 
 
 def _call_gemini(full_text: str) -> str:
+    env = {**os.environ, "NODE_OPTIONS": "--max-old-space-size=8192"}
     try:
         proc = subprocess.run(
             ["gemini", "-m", GEMINI_MODEL, "-p", DIGEST_PROMPT, "-o", "text"],
@@ -302,6 +307,7 @@ def _call_gemini(full_text: str) -> str:
             text=True,
             timeout=GEMINI_TIMEOUT_SEC,
             check=False,
+            env=env,
         )
     except FileNotFoundError:
         _fail(5, "gemini CLI not found in PATH")

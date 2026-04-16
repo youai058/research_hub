@@ -31,7 +31,7 @@ Phase B-1/B-2/C-1 도메인: Direct Answer + Evidence Chain 작성, 근거 4축 
 ## 2026-04-15 — PLAN.md는 IV/DV/control을 명시해야 한다
 - **Rule**: experiment-planner가 작성하는 PLAN.md는 Evidence 매핑·IV·DV·control·baseline·metric·ablation·resource·Expected Under/If Wrong 섹션을 필수로 포함한다
 - **Why**: IV/DV가 빠진 PLAN은 code-implementer가 해석을 추측으로 채우게 되어 결과 해석 단계에서 Evidence verdict(CONFIRMED/REFUTED/INCONCLUSIVE/IMPL_BUG)를 결정할 수 없다
-- **When to apply**: Phase C-1 산출물 gate — 빠진 섹션 발견 시 즉시 반려
+- **When to apply**: `experiments` stage Phase A (experiment-design skill 내 experiment-planner) 산출물 gate — 빠진 섹션 발견 시 즉시 반려
 
 ## 2026-04-15 — Evidence grounding first, then Direct Answer
 - **Rule**: answer-formulator는 먼저 hybrid_query로 RAG chunk + KG matched Paper/Claim을 수집하고, 그 결과를 citation과 함께 answers/<slug>.md에 기록한 뒤에만 Direct Answer 문단과 Evidence Chain을 작성한다

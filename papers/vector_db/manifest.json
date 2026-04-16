@@ -1,0 +1,1150 @@
+{
+  "version": 1,
+  "embed_model": "BAAI/bge-m3",
+  "last_update": "2026-04-16T21:25:37+09:00",
+  "files": {
+    "papers/metadata/ICLR/2026/planner-aware-path-learning-in-diffusion-language-models-tra.raw.md": {
+      "sha256": "34e6ec9fe444e10e5826d78c1e93e0557c8accf4d0f4384aaf2b42fdc27e215b",
+      "mtime": 1776342282,
+      "normalized_title": "planner aware path learning in diffusion language models training"
+    },
+    "papers/metadata/ICLR/2026/on-the-reasoning-abilities-of-masked-diffusion-language-mode.raw.md": {
+      "sha256": "9db1fb6ca026d7583317ecc89fad1a30f654cac3d5712377877d6d0f04b0375c",
+      "mtime": 1776342282,
+      "normalized_title": "on the reasoning abilities of masked diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/diffusion-language-model-knows-the-answer-before-it-decodes.raw.md": {
+      "sha256": "5df44f70eab9e803d8fecdda8a1ee22f072a5c6e30a20d02505d64552d183c35",
+      "mtime": 1776342282,
+      "normalized_title": "diffusion language model knows the answer before it decodes"
+    },
+    "papers/metadata/ICLR/2026/from-text-to-talk-audio-language-model-needs-non-autoregress.raw.md": {
+      "sha256": "db1929638438e22f9dad0670f7228cadc464545e4f351cd49cf3c386ce8dcac3",
+      "mtime": 1776342283,
+      "normalized_title": "from text to talk audio language model needs non autoregressive joint training"
+    },
+    "papers/metadata/ICLR/2026/stopping-computation-for-converged-tokens-in-masked-diffusio.raw.md": {
+      "sha256": "e2418a1062d3e4975e7036cfb9dcca2cbd26489bf24f7ee815e26b9cabbae162",
+      "mtime": 1776342283,
+      "normalized_title": "stopping computation for converged tokens in masked diffusion lm decoding"
+    },
+    "papers/metadata/ICLR/2026/discrete-diffusion-for-bundle-construction.raw.md": {
+      "sha256": "a7d32ce3b5cac4eff6ec0043757f72765442e6174f4dfbe9eba7c62462ce0499",
+      "mtime": 1776342283,
+      "normalized_title": "discrete diffusion for bundle construction"
+    },
+    "papers/metadata/ICLR/2026/diffusion-language-models-are-provably-optimal-parallel-samp.raw.md": {
+      "sha256": "d8191be80497e176e89481a3011dd8c57bf8bba4b88ca31f1a337358d86799f3",
+      "mtime": 1776342283,
+      "normalized_title": "diffusion language models are provably optimal parallel samplers"
+    },
+    "papers/metadata/ICLR/2026/unveiling-the-potential-of-diffusion-large-language-model-in.raw.md": {
+      "sha256": "647e72a122e47b298ebbec5efb735800327ca7fd14c2dc5a7f1c1b00e3731bab",
+      "mtime": 1776342283,
+      "normalized_title": "unveiling the potential of diffusion large language model in controllable generation"
+    },
+    "papers/metadata/ICLR/2026/scaling-behavior-of-discrete-diffusion-language-models.raw.md": {
+      "sha256": "e6b5ff5debc92322876a6729ed2c37f4b2110e394ed60d5ecc34a72364a8a399",
+      "mtime": 1776342284,
+      "normalized_title": "scaling behavior of discrete diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/improving-reasoning-for-diffusion-language-models-via-group-.raw.md": {
+      "sha256": "5c87d40389fceb272b90019ae1bd7bb84d364fa888f243ecb402a6be4950d855",
+      "mtime": 1776342284,
+      "normalized_title": "improving reasoning for diffusion language models via group diffusion policy optimization"
+    },
+    "papers/metadata/ICLR/2026/improving-classifier-free-guidance-in-masked-diffusion-low-d.raw.md": {
+      "sha256": "3605b2e93f49775a287dc3a3ec5b0de459e8dbfcf5412eddf7370be773b0ccd1",
+      "mtime": 1776342284,
+      "normalized_title": "improving classifier free guidance in masked diffusion low dim theoretical insights with high dim impact"
+    },
+    "papers/metadata/ICLR/2026/spg-sandwiched-policy-gradient-for-masked-diffusion-language.raw.md": {
+      "sha256": "c45a5d822b06ec310501e806b391d378dd034f9097a2e1e97cdfc2d65f19c235",
+      "mtime": 1776342284,
+      "normalized_title": "spg sandwiched policy gradient for masked diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/the-diffusion-duality-chapter-ii-psi-samplers-and-efficient-.raw.md": {
+      "sha256": "086dd67573e8dea4e28c56eaef6188fecd42d742ac1809344219f532f05b4e47",
+      "mtime": 1776342284,
+      "normalized_title": "the diffusion duality chapter ii psi samplers and efficient curriculum"
+    },
+    "papers/metadata/ICLR/2026/what-exactly-does-guidance-do-in-masked-discrete-diffusion-m.raw.md": {
+      "sha256": "4c561d1964cc915970b5cdbd000946f3920de36924feffb4902ee44a1b7c3ac8",
+      "mtime": 1776342285,
+      "normalized_title": "what exactly does guidance do in masked discrete diffusion models"
+    },
+    "papers/metadata/ICLR/2026/a-joint-diffusion-model-with-pre-trained-priors-for-rna-sequ.raw.md": {
+      "sha256": "a43c325582679626b6aac6a48f9e5feb7f2b8aa1fd9859895e916f2272f05031",
+      "mtime": 1776342285,
+      "normalized_title": "a joint diffusion model with pre trained priors for rna sequence structure co design"
+    },
+    "papers/metadata/ICLR/2026/inpainting-guided-policy-optimization-for-diffusion-large-la.raw.md": {
+      "sha256": "c0ff4fe628dacd02f99676d6253b0641360587c0c18cb5c7f2a4fa65a7f7040f",
+      "mtime": 1776342285,
+      "normalized_title": "inpainting guided policy optimization for diffusion large language models"
+    },
+    "papers/metadata/ICLR/2026/a-unification-of-discrete-gaussian-and-simplicial-diffusion.raw.md": {
+      "sha256": "7dddc4236beec1a5b50ad8fcf6a8bc5b212e00bd52f6284d400cb5898849ae82",
+      "mtime": 1776342285,
+      "normalized_title": "a unification of discrete gaussian and simplicial diffusion"
+    },
+    "papers/metadata/ICLR/2026/dpad-efficient-diffusion-language-models-with-suffix-dropout.raw.md": {
+      "sha256": "ac6f456ae3fd2e3d055307588934d54781fd88b8d2e16cf2c217efefe5aa2bbb",
+      "mtime": 1776342285,
+      "normalized_title": "dpad efficient diffusion language models with suffix dropout"
+    },
+    "papers/metadata/ICLR/2026/membership-inference-attacks-against-fine-tuned-diffusion-la.raw.md": {
+      "sha256": "3f2e5de84745e47815fd2ee9273d60dee3bd4ae0c9cf693ba4534c50aa502ae9",
+      "mtime": 1776342286,
+      "normalized_title": "membership inference attacks against fine tuned diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/forward-learned-discrete-diffusion-learning-how-to-noise-to-.raw.md": {
+      "sha256": "7dd18feb62e6d9d234aea52081182665ad9cd80a214fafeb51ff981a6340300f",
+      "mtime": 1776342286,
+      "normalized_title": "forward learned discrete diffusion learning how to noise to denoise faster"
+    },
+    "papers/metadata/ICLR/2026/shrinking-proteins-with-diffusion.raw.md": {
+      "sha256": "988dafc6a58ef05fded3a920b6c45565539ee4be230c2f71fe7e16a29ee7d9be",
+      "mtime": 1776342286,
+      "normalized_title": "shrinking proteins with diffusion"
+    },
+    "papers/metadata/ICLR/2026/discrete-diffusion-for-reflective-vision-language-action-mod.raw.md": {
+      "sha256": "aee5533c2eb8b226ecba65786613a88635cedcf3ff5f2d6bc67874a0087ef715",
+      "mtime": 1776342286,
+      "normalized_title": "discrete diffusion for reflective vision language action models in autonomous driving"
+    },
+    "papers/metadata/ICLR/2026/hierarchy-decoding-a-training-free-parallel-decoding-strateg.raw.md": {
+      "sha256": "587d8a0cd6c7a82ee3d640216045945456da46b46edceb22a6b972451a86a60d",
+      "mtime": 1776342286,
+      "normalized_title": "hierarchy decoding a training free parallel decoding strategy for diffusion large language models"
+    },
+    "papers/metadata/ICLR/2026/ultra-fast-language-generation-via-discrete-diffusion-diverg.raw.md": {
+      "sha256": "b530505886188b1d05a8b9f6950e67afb7380521731edc9cd7adc16616a1cfb5",
+      "mtime": 1776342287,
+      "normalized_title": "ultra fast language generation via discrete diffusion divergence instruct"
+    },
+    "papers/metadata/ICLR/2026/dreamon-diffusion-language-models-for-code-infilling-beyond-.raw.md": {
+      "sha256": "ccac5f44808f8a80f345bc1a17602bd56ee8bf787dc5f554bf377ca9361fc07b",
+      "mtime": 1776342287,
+      "normalized_title": "dreamon diffusion language models for code infilling beyond fixed size canvas"
+    },
+    "papers/metadata/ICLR/2026/beyond-text-to-image-liberating-generation-with-a-unified-di.raw.md": {
+      "sha256": "88dab9d087fa3ba53eacc26ee405887cbcc0b531222ffdaf9530332ca2828f12",
+      "mtime": 1776342287,
+      "normalized_title": "beyond text to image liberating generation with a unified discrete diffusion model"
+    },
+    "papers/metadata/ICLR/2026/flashdlm-accelerating-diffusion-language-model-inference-via.raw.md": {
+      "sha256": "0592f091c5bcd6cb3b94e6d478b5bf37e81b5c787903635e443fb441431fd1e4",
+      "mtime": 1776342287,
+      "normalized_title": "flashdlm accelerating diffusion language model inference via efficient kv caching and guided diffusion"
+    },
+    "papers/metadata/ICLR/2026/learning-to-parallel-accelerating-diffusion-large-language-m.raw.md": {
+      "sha256": "6267ae3023dd8d26f61fd562d6caedd8b28348a3d1c7db24d8638b32707f579a",
+      "mtime": 1776342287,
+      "normalized_title": "learning to parallel accelerating diffusion large language models via learnable parallel decoding"
+    },
+    "papers/metadata/ICLR/2026/soft-masked-diffusion-language-models.raw.md": {
+      "sha256": "d19fa213fb64488db1870ea84d8f1b0cd760dcbcbca3f53c16fb3f1542cb533d",
+      "mtime": 1776342288,
+      "normalized_title": "soft masked diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/loopholing-discrete-diffusion-deterministic-bypass-of-the-sa.raw.md": {
+      "sha256": "f6b3bd25f86ab3e45547c2189a3af5fd136a9eabc352b71de9c5105101c42042",
+      "mtime": 1776342288,
+      "normalized_title": "loopholing discrete diffusion deterministic bypass of the sampling wall"
+    },
+    "papers/metadata/ICLR/2026/rainbow-padding-mitigating-early-termination-in-instruction-.raw.md": {
+      "sha256": "b1be45f01597a2b64af9e1c914d7e7333bc9dd6e40a1059094a4cf8385aa6c89",
+      "mtime": 1776342288,
+      "normalized_title": "rainbow padding mitigating early termination in instruction tuned diffusion llms"
+    },
+    "papers/metadata/ICLR/2026/discrete-bayesian-sample-inference-for-graph-generation.raw.md": {
+      "sha256": "9b8cbcbac2e42b33f47ac0590368125f8bfd5b5f62be3a0bb12fb5d540f35250",
+      "mtime": 1776342288,
+      "normalized_title": "discrete bayesian sample inference for graph generation"
+    },
+    "papers/metadata/ICLR/2026/ni-sampling-accelerating-discrete-diffusion-sampling-by-toke.raw.md": {
+      "sha256": "c569dc828e0ef7ed82da78c1cc3777f519c3f2dbb636d998f5c7377d5351449b",
+      "mtime": 1776342288,
+      "normalized_title": "ni sampling accelerating discrete diffusion sampling by token order optimization"
+    },
+    "papers/metadata/ICLR/2026/refusion-a-diffusion-large-language-model-with-parallel-auto.raw.md": {
+      "sha256": "010083c76b8b895e11120f165c3d9c3c28f0e2ca0567fd27de82911122f14ced",
+      "mtime": 1776342289,
+      "normalized_title": "refusion a diffusion large language model with parallel autoregressive decoding"
+    },
+    "papers/metadata/ICLR/2026/beyond-masks-efficient-flexible-diffusion-language-models-vi.raw.md": {
+      "sha256": "3df9e9d5854e9c7068eebc37e938f716bf6cfb3291f8996ac397a4457f77d49c",
+      "mtime": 1776342289,
+      "normalized_title": "beyond masks efficient flexible diffusion language models via deletion insertion processes"
+    },
+    "papers/metadata/ICLR/2026/planned-diffusion.raw.md": {
+      "sha256": "75f5089bfc8ae3e8813d19bce244454de7d94888214259411a1665c0f9cc91cf",
+      "mtime": 1776342289,
+      "normalized_title": "planned diffusion"
+    },
+    "papers/metadata/ICLR/2026/on-powerful-ways-to-generate-autoregression-diffusion-and-be.raw.md": {
+      "sha256": "ce909675f95667da68ca83e211d9d51bee33dc652eb887145f5e7eeb2444385b",
+      "mtime": 1776342289,
+      "normalized_title": "on powerful ways to generate autoregression diffusion and beyond"
+    },
+    "papers/metadata/ICLR/2026/lavida-o-elastic-large-masked-diffusion-models-for-unified-m.raw.md": {
+      "sha256": "55a1e5b44d7a041e4d7c0087f3aac0b82fab93ba42cbb3440ca576237035b697",
+      "mtime": 1776342289,
+      "normalized_title": "lavida o elastic large masked diffusion models for unified multimodal understanding and generation"
+    },
+    "papers/metadata/ICLR/2026/continuously-augmented-discrete-diffusion-model-for-categori.raw.md": {
+      "sha256": "e0380a0dcc4426145a018d932764b5550a64654c1ce85fd11d96f2cc202e07ee",
+      "mtime": 1776342290,
+      "normalized_title": "continuously augmented discrete diffusion model for categorical generative modeling"
+    },
+    "papers/metadata/ICLR/2026/inference-time-scaling-of-discrete-diffusion-models-via-impo.raw.md": {
+      "sha256": "4653e1ef3da77b02af7f356fb3efa253a8a919c1334003c9a53480be5bff535d",
+      "mtime": 1776342290,
+      "normalized_title": "inference time scaling of discrete diffusion models via importance weighting and optimal proposal design"
+    },
+    "papers/metadata/ICLR/2026/self-speculative-decoding-accelerates-lossless-inference-in-.raw.md": {
+      "sha256": "01aa42c85843b028eccdf63cf5a5139bec929a778792039a6b5c4b66e7fbf650",
+      "mtime": 1776342290,
+      "normalized_title": "self speculative decoding accelerates lossless inference in any order and any subset autoregressive models"
+    },
+    "papers/metadata/ICLR/2026/tracedet-hallucination-detection-from-the-decoding-trace-of-.raw.md": {
+      "sha256": "f3a1b0d1627f64350d8736e12423111d993b310eb907e539a2652744aec68dfd",
+      "mtime": 1776342290,
+      "normalized_title": "tracedet hallucination detection from the decoding trace of diffusion large language models"
+    },
+    "papers/metadata/ICLR/2026/principled-rl-for-diffusion-llms-emerges-from-a-sequence-lev.raw.md": {
+      "sha256": "f9f8ee699248807247c646b2c1f47862bb58ef1bb078ed6584af4fe60a931891",
+      "mtime": 1776342290,
+      "normalized_title": "principled rl for diffusion llms emerges from a sequence level perspective"
+    },
+    "papers/metadata/ICLR/2026/discrete-diffusion-trajectory-alignment-via-stepwise-decompo.raw.md": {
+      "sha256": "6588049e6060cd333a2096fa2ba8c815b1f9a9d48464c4ff17909b68c6c061f1",
+      "mtime": 1776342291,
+      "normalized_title": "discrete diffusion trajectory alignment via stepwise decomposition"
+    },
+    "papers/metadata/ICLR/2026/autoregressive-models-rival-diffusion-models-at-any-order-ge.raw.md": {
+      "sha256": "86bfdfe60d8a932eed937c32268062184ae54938e35689e0114535142832a3bf",
+      "mtime": 1776342291,
+      "normalized_title": "autoregressive models rival diffusion models at any order generation"
+    },
+    "papers/metadata/ICLR/2026/variational-autoencoding-discrete-diffusion-with-enhanced-di.raw.md": {
+      "sha256": "f04fc02bfdf70df99fe52a7c82091839f063c29e53b21991c33dc24166e402f5",
+      "mtime": 1776342291,
+      "normalized_title": "variational autoencoding discrete diffusion with enhanced dimensional correlations modeling"
+    },
+    "papers/metadata/ICLR/2026/dynamic-dllm-dynamic-cache-budget-and-adaptive-parallel-deco.raw.md": {
+      "sha256": "1deeb39a164de6f3e9c318ab3934d9687b06be6add3c298df7b8f7018163f5f1",
+      "mtime": 1776342291,
+      "normalized_title": "dynamic dllm dynamic cache budget and adaptive parallel decoding for training free acceleration of diffusion llm"
+    },
+    "papers/metadata/ICLR/2026/reddit-rehashing-noise-for-discrete-visual-generation.raw.md": {
+      "sha256": "ee4c03cd3c7c7488791de6c32fa945e07e91334a5430d7a58de15fe99e960728",
+      "mtime": 1776342291,
+      "normalized_title": "reddit rehashing noise for discrete visual generation"
+    },
+    "papers/metadata/ICLR/2026/diffucoder-understanding-and-improving-masked-diffusion-mode.raw.md": {
+      "sha256": "55161ce344b82593821a954ee791b0a7b10b4a67001016cc07ac7dc72509f793",
+      "mtime": 1776342292,
+      "normalized_title": "diffucoder understanding and improving masked diffusion models for code generation"
+    },
+    "papers/metadata/ICLR/2026/uniform-discrete-diffusion-with-metric-path-for-video-genera.raw.md": {
+      "sha256": "71950bd1905354cc8e672ff2f047d646626c8e849ecbf8e2d8b94d79af523156",
+      "mtime": 1776342292,
+      "normalized_title": "uniform discrete diffusion with metric path for video generation"
+    },
+    "papers/metadata/ICLR/2026/toward-safer-diffusion-language-models-discovery-and-mitigat.raw.md": {
+      "sha256": "ca757dade7f0dd2e9be68b31953e98f53cd9baacd2a2fae58005eedc24470dc9",
+      "mtime": 1776342292,
+      "normalized_title": "toward safer diffusion language models discovery and mitigation of priming vulnerability"
+    },
+    "papers/metadata/ICLR/2026/bringing-stability-to-diffusion-decomposing-and-reducing-var.raw.md": {
+      "sha256": "54086744bd35734cd42911cc13e4ead6268eb4454c2abc8cc6705840eb8d649b",
+      "mtime": 1776342292,
+      "normalized_title": "bringing stability to diffusion decomposing and reducing variance of training masked diffusion models"
+    },
+    "papers/metadata/ICLR/2026/self-speculative-masked-diffusions.raw.md": {
+      "sha256": "1b25c6c62ab17886532f81b90b0b41de74aba4246b8129edffcda4c3d4062a27",
+      "mtime": 1776342292,
+      "normalized_title": "self speculative masked diffusions"
+    },
+    "papers/metadata/ICLR/2026/learning-flexible-forward-trajectories-for-masked-molecular-.raw.md": {
+      "sha256": "64e5e04c39c8b66c3b3e4f23f2b838e97dcc17c012d33db88ccbb6d072a29978",
+      "mtime": 1776342293,
+      "normalized_title": "learning flexible forward trajectories for masked molecular diffusion"
+    },
+    "papers/metadata/ICLR/2026/don-t-settle-too-early-self-reflective-remasking-for-diffusi.raw.md": {
+      "sha256": "0171370a1d93ec92a72cb2b57be319c75697c1d67ad841c4d920fcdb7e1ab04d",
+      "mtime": 1776342293,
+      "normalized_title": "don t settle too early self reflective remasking for diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/diffusion-llms-can-do-faster-than-ar-inference-via-discrete-.raw.md": {
+      "sha256": "36a14f5ed8188cf297e7cbd5a435e6e5c1373935f41463c31ea3ecc43b079cae",
+      "mtime": 1776342293,
+      "normalized_title": "diffusion llms can do faster than ar inference via discrete diffusion forcing"
+    },
+    "papers/metadata/ICLR/2026/diffusionblocks-block-wise-neural-network-training-via-diffu.raw.md": {
+      "sha256": "b956b69c80088044c4a40be6485490e92c7d531787fa62cb3f71d3c888e11e95",
+      "mtime": 1776342293,
+      "normalized_title": "diffusionblocks block wise neural network training via diffusion interpretation"
+    },
+    "papers/metadata/ICLR/2026/discrete-guidance-matching-exact-guidance-for-discrete-flow-.raw.md": {
+      "sha256": "184d704b08a3a2a8d5f889005ffbda2e5124d80f9696ca63d0948dcc394e3a4f",
+      "mtime": 1776342293,
+      "normalized_title": "discrete guidance matching exact guidance for discrete flow matching"
+    },
+    "papers/metadata/ICLR/2026/parallel-sampling-from-masked-diffusion-models-via-condition.raw.md": {
+      "sha256": "f3af57f9c9bb0bd3c5fe68d63ac93d49851ea54f2d80b7afc7c50dc7c731be8e",
+      "mtime": 1776342294,
+      "normalized_title": "parallel sampling from masked diffusion models via conditional independence testing"
+    },
+    "papers/metadata/ICLR/2026/attention-is-all-you-need-for-kv-cache-in-diffusion-llms.raw.md": {
+      "sha256": "b23e898e17716530b705d6af7cdbcc49f3f32d23ac494f238ac3119d67f62c7a",
+      "mtime": 1776342294,
+      "normalized_title": "attention is all you need for kv cache in diffusion llms"
+    },
+    "papers/metadata/ICLR/2026/a2d-any-order-any-step-safety-alignment-for-diffusion-langua.raw.md": {
+      "sha256": "26e3366c6e032c603d8491f310f40fa9d979f585e1f3d949f1962d9ab6a56047",
+      "mtime": 1776342294,
+      "normalized_title": "a2d any order any step safety alignment for diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/wd1-weighted-policy-optimization-for-reasoning-in-diffusion-.raw.md": {
+      "sha256": "3f4e8b6ccd770eafc7666d29d8e8247af70bcac9c047d0273f9b8a52ce5286b2",
+      "mtime": 1776342294,
+      "normalized_title": "wd1 weighted policy optimization for reasoning in diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/wavefrontdiffusion-dynamic-decoding-schedule-for-improved-re.raw.md": {
+      "sha256": "f5e85b96a8f2f3da7eb1647c4546880efe002a1704abb55bbc9c9e3b8d1f7420",
+      "mtime": 1776342294,
+      "normalized_title": "wavefrontdiffusion dynamic decoding schedule for improved reasoning"
+    },
+    "papers/metadata/ICLR/2026/moleditrl-structure-preserving-molecular-editing-via-discret.raw.md": {
+      "sha256": "1724a42a71bb464b2143998f22da3b193220c6b83a7f15eaf4b8c8b649079faa",
+      "mtime": 1776342295,
+      "normalized_title": "moleditrl structure preserving molecular editing via discrete diffusion and reinforcement learning"
+    },
+    "papers/metadata/ICLR/2026/any-order-flexible-length-masked-diffusion.raw.md": {
+      "sha256": "2f8907c46f17371300d11b1969cfd60fa05d9dd0872ca4bd98cdff90a649df99",
+      "mtime": 1776342295,
+      "normalized_title": "any order flexible length masked diffusion"
+    },
+    "papers/metadata/ICLR/2026/es-dllm-efficient-inference-for-diffusion-large-language-mod.raw.md": {
+      "sha256": "3d8591552d9a42c096db821a8f37be5aa622973b6d618c866b78babb668a3fc5",
+      "mtime": 1776342295,
+      "normalized_title": "es dllm efficient inference for diffusion large language models by early skipping"
+    },
+    "papers/metadata/ICLR/2026/token-based-audio-inpainting-via-discrete-diffusion.raw.md": {
+      "sha256": "689e311fad9d64c66f01e55b604f458f664333dda36e4571868c475f95cfe7c9",
+      "mtime": 1776342295,
+      "normalized_title": "token based audio inpainting via discrete diffusion"
+    },
+    "papers/metadata/ICLR/2026/entering-the-era-of-discrete-diffusion-models-a-benchmark-fo.raw.md": {
+      "sha256": "85b8a83677fd37870b50af51ce04a662ac1f96552b97bffe6634995c28c1e5c6",
+      "mtime": 1776342295,
+      "normalized_title": "entering the era of discrete diffusion models a benchmark for schr dinger bridges and entropic optimal transport"
+    },
+    "papers/metadata/ICLR/2026/improving-discrete-diffusion-unmasking-policies-beyond-expli.raw.md": {
+      "sha256": "202b8836d35ff4a0a5c081bcbc1deb8bc16c3082a8061c3f3965dc0788fba3c6",
+      "mtime": 1776342296,
+      "normalized_title": "improving discrete diffusion unmasking policies beyond explicit reference policies"
+    },
+    "papers/metadata/ICLR/2026/unif-2-ace-a-underline-uni-fied-underline-f-ine-grained-unde.raw.md": {
+      "sha256": "c9448d57c16c3ec04a26491522c156728fe1c3b89d88b17dd57e4f18d3c6c865",
+      "mtime": 1776342296,
+      "normalized_title": "unif 2 ace a underline uni fied underline f ine grained underline face understanding and generation model"
+    },
+    "papers/metadata/ICLR/2026/ultrallada-scaling-the-context-length-to-128k-for-diffusion-.raw.md": {
+      "sha256": "7ebfbc17a385f281e1f42c6dedfae61cf1d118fac1c58e0015ecb44745cf2c65",
+      "mtime": 1776342296,
+      "normalized_title": "ultrallada scaling the context length to 128k for diffusion large language models"
+    },
+    "papers/metadata/ICLR/2026/accelerating-diffusion-large-language-models-with-slowfast-s.raw.md": {
+      "sha256": "d3ded48694499ba7d3c92b2e94af8511b9cf3b7f4309af5974a891b9753377ca",
+      "mtime": 1776342296,
+      "normalized_title": "accelerating diffusion large language models with slowfast sampling the three golden principles"
+    },
+    "papers/metadata/ICLR/2026/information-estimation-with-discrete-diffusion.raw.md": {
+      "sha256": "32b90a2378f1796f296d5f618bb069801659ac3f2dc988c55ba779b2263d0db7",
+      "mtime": 1776342296,
+      "normalized_title": "information estimation with discrete diffusion"
+    },
+    "papers/metadata/ICLR/2026/lumos-1-on-autoregressive-video-generation-with-discrete-dif.raw.md": {
+      "sha256": "58ff408f9777621ffcd65c8ef43a16cae7f8997425af368c53f07f5e4de013ff",
+      "mtime": 1776342297,
+      "normalized_title": "lumos 1 on autoregressive video generation with discrete diffusion from a unified model perspective"
+    },
+    "papers/metadata/ICLR/2026/diffuguard-how-intrinsic-safety-is-lost-and-found-in-diffusi.raw.md": {
+      "sha256": "48131e4794293ff9819375a8d349608699b186240513c4135b78310bef958c3c",
+      "mtime": 1776342297,
+      "normalized_title": "diffuguard how intrinsic safety is lost and found in diffusion large language models"
+    },
+    "papers/metadata/ICLR/2026/quant-dllm-post-training-extreme-low-bit-quantization-for-di.raw.md": {
+      "sha256": "30d6dafee2bb6f8f93cb69424e518ab0fe149f0ec69ad9a3d62592e667787edf",
+      "mtime": 1776342297,
+      "normalized_title": "quant dllm post training extreme low bit quantization for diffusion large language models"
+    },
+    "papers/metadata/ICLR/2026/fast-dllm-v2-efficient-block-diffusion-llm.raw.md": {
+      "sha256": "5db1b70595d1fbe57666da8b9281c55e750decc87958cd5b0dd5191613c77f8e",
+      "mtime": 1776342297,
+      "normalized_title": "fast dllm v2 efficient block diffusion llm"
+    },
+    "papers/metadata/ICLR/2026/dparallel-learnable-parallel-decoding-for-dllms.raw.md": {
+      "sha256": "a053e4aeb8c5933ebf4a82a7d18f8bc49c5f96f2866541adf33748560535d34f",
+      "mtime": 1776342297,
+      "normalized_title": "dparallel learnable parallel decoding for dllms"
+    },
+    "papers/metadata/ICLR/2026/from-prediction-to-perfection-introducing-refinement-to-auto.raw.md": {
+      "sha256": "ef75b5f6e880144340d46813495bcf65782b24461583ff978fd119f52bc49a17",
+      "mtime": 1776342298,
+      "normalized_title": "from prediction to perfection introducing refinement to autoregressive image generation"
+    },
+    "papers/metadata/ICLR/2026/watermarking-diffusion-language-models.raw.md": {
+      "sha256": "2174cc4d733834e942b2dda7d2a5b15b2d3bf89b45f9b50d683946ab07dbba83",
+      "mtime": 1776342298,
+      "normalized_title": "watermarking diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/wide-in-narrow-out-revokable-decoding-for-efficient-and-effe.raw.md": {
+      "sha256": "de5bceb6e437a12713faf006c49c71aa2978d1a3a7a2dcf0405b9896c9b8701a",
+      "mtime": 1776342298,
+      "normalized_title": "wide in narrow out revokable decoding for efficient and effective dllms"
+    },
+    "papers/metadata/ICLR/2026/sparsed-sparse-attention-for-diffusion-language-models.raw.md": {
+      "sha256": "095eab46aee69b0d2f910d860d8afc1dbee4b84888b3cfb7b72c545f7acb4a17",
+      "mtime": 1776342298,
+      "normalized_title": "sparsed sparse attention for diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/rne-plug-and-play-diffusion-inference-time-control-and-energ.raw.md": {
+      "sha256": "8a718fcb30f9dc6bb3e02c893dcef223b64bb98706830dbba294c0355a203777",
+      "mtime": 1776342298,
+      "normalized_title": "rne plug and play diffusion inference time control and energy based training"
+    },
+    "papers/metadata/ICLR/2026/revolutionizing-reinforcement-learning-framework-for-diffusi.raw.md": {
+      "sha256": "5cbc8c5244de12e6d9e78bc65bb21789b737c47e80057fc9078cbe55ba427466",
+      "mtime": 1776342299,
+      "normalized_title": "revolutionizing reinforcement learning framework for diffusion large language models"
+    },
+    "papers/metadata/ICLR/2026/mmada-parallel-multimodal-large-diffusion-language-models-fo.raw.md": {
+      "sha256": "db8565246ee98ffbc07bc0a0495a21e81c614d5bf7864ae8991cb5db74a44c1c",
+      "mtime": 1776342299,
+      "normalized_title": "mmada parallel multimodal large diffusion language models for thinking aware editing and generation"
+    },
+    "papers/metadata/ICLR/2026/fs-dfm-fast-and-accurate-long-text-generation-with-few-step-.raw.md": {
+      "sha256": "fd018444b4bebceb30eb8cafb6c9e9c17150d49126af7dc1abd6a0be9f8bd4fd",
+      "mtime": 1776342299,
+      "normalized_title": "fs dfm fast and accurate long text generation with few step diffusion language models"
+    },
+    "papers/metadata/ICLR/2026/consolidating-reinforcement-learning-for-multimodal-discrete.raw.md": {
+      "sha256": "f29fd280c99e06ba080be026b0b773ba4eb1f2614b9578494c294adeca3b38cf",
+      "mtime": 1776342299,
+      "normalized_title": "consolidating reinforcement learning for multimodal discrete diffusion models"
+    },
+    "papers/metadata/ICLR/2026/beyond-fixed-training-free-variable-length-denoising-for-dif.raw.md": {
+      "sha256": "d14d9856a21c3d611723b144fd61367f9962452350f813f2687b79469fc9fa76",
+      "mtime": 1776342299,
+      "normalized_title": "beyond fixed training free variable length denoising for diffusion large language models"
+    },
+    "papers/metadata/ICLR/2026/cinetrans-learning-to-generate-videos-with-cinematic-transit.raw.md": {
+      "sha256": "a8d9f596b67666a7e48d9958f977538deb4008035e971da015f59d53fc5488d7",
+      "mtime": 1776342300,
+      "normalized_title": "cinetrans learning to generate videos with cinematic transitions via masked diffusion models"
+    },
+    "papers/metadata/ICLR/2026/native-adaptive-solution-expansion-for-diffusion-based-combi.raw.md": {
+      "sha256": "625b0f7cd059bb6f3dea4888866fa8c9161ab668a81be8f4b836445a4d9f7f63",
+      "mtime": 1776342300,
+      "normalized_title": "native adaptive solution expansion for diffusion based combinatorial optimization"
+    },
+    "papers/metadata/ICLR/2026/beyond-scattered-acceptance-fast-and-coherent-inference-for-.raw.md": {
+      "sha256": "786fa43f03ed0c1dc0f88631c81bd86ebcfe04ef22d6f611edf1894198aa4d18",
+      "mtime": 1776342300,
+      "normalized_title": "beyond scattered acceptance fast and coherent inference for dlms via longest stable prefixes"
+    },
+    "papers/metadata/ICLR/2026/soft-di-m-o-improving-one-step-discrete-image-generation-wit.raw.md": {
+      "sha256": "1e1bdc40fcc8a9e7afe76001f43d83c0cf0116a22b763076935cd760a45e378b",
+      "mtime": 1776342300,
+      "normalized_title": "soft di m o improving one step discrete image generation with soft embeddings"
+    },
+    "papers/metadata/ICLR/2026/time-is-a-feature-exploiting-temporal-dynamics-in-diffusion-.raw.md": {
+      "sha256": "5b6361a660ac07a9b4a6bf4ad4584b019acd6b4ded7ed189c62c735959370217",
+      "mtime": 1776342300,
+      "normalized_title": "time is a feature exploiting temporal dynamics in diffusion language models"
+    },
+    "papers/metadata/ICLR/2025/block-diffusion-interpolating-between-autoregressive-and-dif.raw.md": {
+      "sha256": "9fecdde3fb556959a9cb1af2af3633314539737559880570565deea37e6f1b8d",
+      "mtime": 1776342304,
+      "normalized_title": "block diffusion interpolating between autoregressive and diffusion language models"
+    },
+    "papers/metadata/ICLR/2025/symmetricdiffusers-learning-discrete-diffusion-on-finite-sym.raw.md": {
+      "sha256": "38e60e1743e9ba2205a392f0d6df6029ebc7b380013425418ee0eed22e2c61cc",
+      "mtime": 1776342304,
+      "normalized_title": "symmetricdiffusers learning discrete diffusion on finite symmetric groups"
+    },
+    "papers/metadata/ICLR/2025/generator-matching-generative-modeling-with-arbitrary-markov.raw.md": {
+      "sha256": "ec5ff700c76bdb48e392ce74386662c54d463fe3ae6db50b37ad8b1e38d40d59",
+      "mtime": 1776342304,
+      "normalized_title": "generator matching generative modeling with arbitrary markov processes"
+    },
+    "papers/metadata/ICLR/2025/motionaura-generating-high-quality-and-motion-consistent-vid.raw.md": {
+      "sha256": "5179759545d41c97969fe8402bbf41882baddde81afe6db7aecee383e7420269",
+      "mtime": 1776342304,
+      "normalized_title": "motionaura generating high quality and motion consistent videos using discrete diffusion"
+    },
+    "papers/metadata/ICLR/2025/dplm-2-a-multimodal-diffusion-protein-language-model.raw.md": {
+      "sha256": "77385739ab3a2c43bc20342bc81f41ba095f632e81651c20b692e37b128f16b6",
+      "mtime": 1776342304,
+      "normalized_title": "dplm 2 a multimodal diffusion protein language model"
+    },
+    "papers/metadata/ICLR/2025/discrete-diffusion-schr-dinger-bridge-matching-for-graph-tra.raw.md": {
+      "sha256": "cd30ff65430d6fa5be0a965765f6af3ca35f7e5feef4da8ea3e3a6e77b3ffde7",
+      "mtime": 1776342305,
+      "normalized_title": "discrete diffusion schr dinger bridge matching for graph transformation"
+    },
+    "papers/metadata/ICLR/2025/think-while-you-generate-discrete-diffusion-with-planned-den.raw.md": {
+      "sha256": "afbbc66168d0555b3b514004a02259bf1e22dc41d0a8515dbd48965fbeff5550",
+      "mtime": 1776342305,
+      "normalized_title": "think while you generate discrete diffusion with planned denoising"
+    },
+    "papers/metadata/ICLR/2025/scaling-up-masked-diffusion-models-on-text.raw.md": {
+      "sha256": "1be69f4adc2c15fc59c852edab851bbe7f14ed4f4a9045c76cd2188653405d24",
+      "mtime": 1776342305,
+      "normalized_title": "scaling up masked diffusion models on text"
+    },
+    "papers/metadata/ICLR/2025/equivariant-denoisers-cannot-copy-graphs-align-your-graph-di.raw.md": {
+      "sha256": "a5a8f64e7888d04c89b43bba8275b687be8585000f6f8855028c6b1fbd5628ed",
+      "mtime": 1776342305,
+      "normalized_title": "equivariant denoisers cannot copy graphs align your graph diffusion models"
+    },
+    "papers/metadata/ICLR/2025/convergence-of-score-based-discrete-diffusion-models-a-discr.raw.md": {
+      "sha256": "cf301b95c960bedea7f1c39183f67cfbd80b4bae84565fefbf9840509c85ef98",
+      "mtime": 1776342305,
+      "normalized_title": "convergence of score based discrete diffusion models a discrete time analysis"
+    },
+    "papers/metadata/ICLR/2025/glauber-generative-model-discrete-diffusion-models-via-binar.raw.md": {
+      "sha256": "5b2ea2544fa9348dd6ddf0387c05f47c16e5c7f3d5e8bb5ed16f408d2e16b137",
+      "mtime": 1776342306,
+      "normalized_title": "glauber generative model discrete diffusion models via binary classification"
+    },
+    "papers/metadata/ICLR/2025/discrete-copula-diffusion.raw.md": {
+      "sha256": "7347bdb9f68fd1a2069b958cddf5d64bb046d42663af062e850bc4a335ed0c00",
+      "mtime": 1776342306,
+      "normalized_title": "discrete copula diffusion"
+    },
+    "papers/metadata/ICLR/2025/how-discrete-and-continuous-diffusion-meet-comprehensive-ana.raw.md": {
+      "sha256": "e5072dbf587da800f3268fd5d619fa1d132a0f098a907d0d4ba746b0cddd6705",
+      "mtime": 1776342306,
+      "normalized_title": "how discrete and continuous diffusion meet comprehensive analysis of discrete diffusion models via a stochastic integral framework"
+    },
+    "papers/metadata/ICLR/2025/fine-tuning-discrete-diffusion-models-via-reward-optimizatio.raw.md": {
+      "sha256": "93986fabd76e9d957ee3640c7f0653d191e872f0c7170ea816631f8629f831fe",
+      "mtime": 1776342306,
+      "normalized_title": "fine tuning discrete diffusion models via reward optimization with applications to dna and protein design"
+    },
+    "papers/metadata/ICLR/2025/scaling-diffusion-language-models-via-adaptation-from-autore.raw.md": {
+      "sha256": "ab2c92037b568c2b09a2ccf48cba3cfc855b0ab1d9888a6557b064e92444c4a0",
+      "mtime": 1776342307,
+      "normalized_title": "scaling diffusion language models via adaptation from autoregressive models"
+    },
+    "papers/metadata/ICLR/2025/your-absorbing-discrete-diffusion-secretly-models-the-condit.raw.md": {
+      "sha256": "f0de7718421ae4dbb34e8c92a038e70e604491b7111cde5a63ced92399d19edd",
+      "mtime": 1776342307,
+      "normalized_title": "your absorbing discrete diffusion secretly models the conditional distributions of clean data"
+    },
+    "papers/metadata/ICLR/2025/beyond-autoregression-fast-llms-via-self-distillation-throug.raw.md": {
+      "sha256": "599733bbe472233441e09102af24aae6f44aa455cfef369de7a8f568e45a7c9b",
+      "mtime": 1776342307,
+      "normalized_title": "beyond autoregression fast llms via self distillation through time"
+    },
+    "papers/metadata/ICLR/2025/energy-based-diffusion-language-models-for-text-generation.raw.md": {
+      "sha256": "fbb98ee4f93cb9ad79921bdeb9586961e0acc9d4a17e2f11414049f20ad48613",
+      "mtime": 1776342307,
+      "normalized_title": "energy based diffusion language models for text generation"
+    },
+    "papers/metadata/ICLR/2025/structure-language-models-for-protein-conformation-generatio.raw.md": {
+      "sha256": "a9dabacd4853f899e3402e65e1dd0f387ac5860f962fb0111d446a02c7680211",
+      "mtime": 1776342307,
+      "normalized_title": "structure language models for protein conformation generation"
+    },
+    "papers/metadata/ICLR/2025/implicit-search-via-discrete-diffusion-a-study-on-chess.raw.md": {
+      "sha256": "38b72db8159dc922f2a541fb4268bd73553cc3b66cc051943adb67b9f1e32fe9",
+      "mtime": 1776342308,
+      "normalized_title": "implicit search via discrete diffusion a study on chess"
+    },
+    "papers/metadata/ICLR/2025/beyond-autoregression-discrete-diffusion-for-complex-reasoni.raw.md": {
+      "sha256": "028634ddcdff53ff3fb4db4744e8d7b5def0816f6b9612fe49bd7d81bc1ce9f6",
+      "mtime": 1776342308,
+      "normalized_title": "beyond autoregression discrete diffusion for complex reasoning and planning"
+    },
+    "papers/metadata/ICLR/2025/jump-your-steps-optimizing-sampling-schedule-of-discrete-dif.raw.md": {
+      "sha256": "62a062513c68709480a254128e38d45357e639314e13c67ba269ac626fdfd52c",
+      "mtime": 1776342308,
+      "normalized_title": "jump your steps optimizing sampling schedule of discrete diffusion models"
+    },
+    "papers/metadata/ICLR/2025/diffusion-models-are-evolutionary-algorithms.raw.md": {
+      "sha256": "c39bcb97c2efd887fcc6a54fc2472bf5c16ccbad783245dd67787d2cde3b71a4",
+      "mtime": 1776342308,
+      "normalized_title": "diffusion models are evolutionary algorithms"
+    },
+    "papers/metadata/ICLR/2025/scalable-discrete-diffusion-samplers-combinatorial-optimizat.raw.md": {
+      "sha256": "eba06e94ec4cb7a8e2ad812f8724d907b5586833d71447329dd702cd6de6644e",
+      "mtime": 1776342308,
+      "normalized_title": "scalable discrete diffusion samplers combinatorial optimization and statistical physics"
+    },
+    "papers/metadata/ICLR/2025/masked-diffusion-models-are-secretly-time-agnostic-masked-mo.raw.md": {
+      "sha256": "23d98297a2dfaf640f62af3b5a3db864e7abd9d793ca5205b706147b2d505d1b",
+      "mtime": 1776342309,
+      "normalized_title": "masked diffusion models are secretly time agnostic masked models and exploit inaccurate categorical sampling"
+    },
+    "papers/metadata/ICLR/2025/simple-guidance-mechanisms-for-discrete-diffusion-models.raw.md": {
+      "sha256": "618a1a181448da1e1a123836ee7ee64c41d17b66fe21403d3ac14ced635b6ad9",
+      "mtime": 1776342309,
+      "normalized_title": "simple guidance mechanisms for discrete diffusion models"
+    },
+    "papers/metadata/ICLR/2025/efficient-perplexity-bound-and-ratio-matching-in-discrete-di.raw.md": {
+      "sha256": "44ece6ecff260674c8f900b5c6f6802cb9af24903541012fe224fae6f255f6a7",
+      "mtime": 1776342309,
+      "normalized_title": "efficient perplexity bound and ratio matching in discrete diffusion language models"
+    },
+    "papers/metadata/ICLR/2025/steering-masked-discrete-diffusion-models-via-discrete-denoi.raw.md": {
+      "sha256": "8fa2c8b23df702250ca1ff4c8d9710703855cc76e9845be55655835bab759a86",
+      "mtime": 1776342309,
+      "normalized_title": "steering masked discrete diffusion models via discrete denoising posterior prediction"
+    },
+    "papers/metadata/ICLR/2025/mdsgen-fast-and-efficient-masked-diffusion-temporal-aware-tr.raw.md": {
+      "sha256": "9ef35ba3b249292d5d1cbdca1f0adeaaa4f6803330048f76060a7098b9ac0041",
+      "mtime": 1776342309,
+      "normalized_title": "mdsgen fast and efficient masked diffusion temporal aware transformers for open domain sound generation"
+    },
+    "papers/metadata/NeurIPS/2025/large-language-diffusion-models.raw.md": {
+      "sha256": "c91448efcb109e2db17725ce6b2e723723587610eca2f5965023992a73e69ab2",
+      "mtime": 1776342311,
+      "normalized_title": "large language diffusion models"
+    },
+    "papers/metadata/NeurIPS/2025/klass-kl-guided-fast-inference-in-masked-diffusion-models.raw.md": {
+      "sha256": "64e99e5fe6def08daac24ee820893c8ebd7ac009b95d2ac2ef8dad9eb4abd381",
+      "mtime": 1776342312,
+      "normalized_title": "klass kl guided fast inference in masked diffusion models"
+    },
+    "papers/metadata/NeurIPS/2025/accelerating-diffusion-llms-via-adaptive-parallel-decoding.raw.md": {
+      "sha256": "6d1e9be83fb0a8e4017b3c6484350cf52e37014746758f6683c008d37848f3a9",
+      "mtime": 1776342312,
+      "normalized_title": "accelerating diffusion llms via adaptive parallel decoding"
+    },
+    "papers/metadata/NeurIPS/2025/fast-and-fluent-diffusion-language-models-via-convolutional-.raw.md": {
+      "sha256": "a37017e081c3bb187d617ce6412a62d781a0ccad475bfed5dad3606a702bcdce",
+      "mtime": 1776342312,
+      "normalized_title": "fast and fluent diffusion language models via convolutional decoding and rejective fine tuning"
+    },
+    "papers/metadata/NeurIPS/2025/d1-scaling-reasoning-in-diffusion-large-language-models-via-.raw.md": {
+      "sha256": "9a7c223d126562c906819e1de97ae84d6b5224f0b85659b75f1a9491bdfbc0e8",
+      "mtime": 1776342312,
+      "normalized_title": "d1 scaling reasoning in diffusion large language models via reinforcement learning"
+    },
+    "papers/metadata/NeurIPS/2025/learnable-sampler-distillation-for-discrete-diffusion-models.raw.md": {
+      "sha256": "d1b3c8ee39d5d21ae023b0737cad5929ae05fe1b59e3e23d26d980a89b30be26",
+      "mtime": 1776342312,
+      "normalized_title": "learnable sampler distillation for discrete diffusion models"
+    },
+    "papers/metadata/NeurIPS/2025/lavida-a-large-diffusion-language-model-for-multimodal-under.raw.md": {
+      "sha256": "38c339b3a76f4df31ec553569ad7e9dab4307b11ca43abacf31e0abaaad8fbaa",
+      "mtime": 1776342313,
+      "normalized_title": "lavida a large diffusion language model for multimodal understanding"
+    },
+    "papers/metadata/NeurIPS/2025/information-theoretic-discrete-diffusion.raw.md": {
+      "sha256": "a0264ed5d0cee2481c30260e610c0c069b05477e5e57fd4161e9e4316e6b0bda",
+      "mtime": 1776342313,
+      "normalized_title": "information theoretic discrete diffusion"
+    },
+    "papers/metadata/NeurIPS/2025/mro-enhancing-reasoning-in-diffusion-language-models-via-mul.raw.md": {
+      "sha256": "30b6f09afe96166b991de737bd0962d6e5f6fbbdc50d6da3c40d9b422265ee73",
+      "mtime": 1776342313,
+      "normalized_title": "mro enhancing reasoning in diffusion language models via multi reward optimization"
+    },
+    "papers/metadata/NeurIPS/2025/next-semantic-scale-prediction-via-hierarchical-diffusion-la.raw.md": {
+      "sha256": "fb471039bb579ddad0a71c880a70fb70bcba7411a2fb871092242312de565704",
+      "mtime": 1776342313,
+      "normalized_title": "next semantic scale prediction via hierarchical diffusion language models"
+    },
+    "papers/metadata/NeurIPS/2025/state-size-independent-statistical-error-bound-for-discrete-.raw.md": {
+      "sha256": "22e3f347c8055ba3282d01efadda5f0161727c54a4ee65a0110ee17d83a317a5",
+      "mtime": 1776342313,
+      "normalized_title": "state size independent statistical error bound for discrete diffusion models"
+    },
+    "papers/metadata/NeurIPS/2025/encoder-decoder-diffusion-language-models-for-efficient-trai.raw.md": {
+      "sha256": "5d8ceff1ea648c13e92a8929b59c0e935335622a3342550e8981b11671b0fe76",
+      "mtime": 1776342314,
+      "normalized_title": "encoder decoder diffusion language models for efficient training and inference"
+    },
+    "papers/metadata/NeurIPS/2025/fading-to-grow-growing-preference-ratios-via-preference-fadi.raw.md": {
+      "sha256": "31d456027ae7f414d5997d539a8febb29f2c065391b5ce373f01e107b70f5073",
+      "mtime": 1776342314,
+      "normalized_title": "fading to grow growing preference ratios via preference fading discrete diffusion for recommendation"
+    },
+    "papers/metadata/NeurIPS/2025/constrained-discrete-diffusion.raw.md": {
+      "sha256": "3fe3db6eaa62dce95657b53f839cafab0ca82dbe933890e98c8eb3a22f9c4fa3",
+      "mtime": 1776342314,
+      "normalized_title": "constrained discrete diffusion"
+    },
+    "papers/metadata/NeurIPS/2025/why-masking-diffusion-works-condition-on-the-jump-schedule-f.raw.md": {
+      "sha256": "a087501480d2ab8ee88ebc2a2de1f9cc732a6d346ca87110c9d427a6aa9b8400",
+      "mtime": 1776342314,
+      "normalized_title": "why masking diffusion works condition on the jump schedule for improved discrete diffusion"
+    },
+    "papers/metadata/NeurIPS/2025/mdns-masked-diffusion-neural-sampler-via-stochastic-optimal-.raw.md": {
+      "sha256": "284f49019675065447ca9a4fefdd0855c1d4ee915ff937cb1bb3b9aa37f0b3df",
+      "mtime": 1776342314,
+      "normalized_title": "mdns masked diffusion neural sampler via stochastic optimal control"
+    },
+    "papers/metadata/NeurIPS/2025/derivative-free-guidance-in-continuous-and-discrete-diffusio.raw.md": {
+      "sha256": "b63882688fb23a08528e8d12a1abae459f78d7ac8097c19ec00ce60b21d98663",
+      "mtime": 1776342315,
+      "normalized_title": "derivative free guidance in continuous and discrete diffusion models with soft value based decoding"
+    },
+    "papers/metadata/NeurIPS/2025/remasking-discrete-diffusion-models-with-inference-time-scal.raw.md": {
+      "sha256": "16e208b999df3fbd35cc4190a811d3746b141f5f4c732fbc67e9b1e61549bc66",
+      "mtime": 1776342315,
+      "normalized_title": "remasking discrete diffusion models with inference time scaling"
+    },
+    "papers/metadata/NeurIPS/2025/non-markovian-discrete-diffusion-with-causal-language-models.raw.md": {
+      "sha256": "2f1f8677d2f33b19912b367a499d0333b688779e0f036b20d1659e5b8aa71c02",
+      "mtime": 1776342315,
+      "normalized_title": "non markovian discrete diffusion with causal language models"
+    },
+    "papers/metadata/NeurIPS/2025/spmdm-enhancing-masked-diffusion-models-through-simplifying-.raw.md": {
+      "sha256": "cc3571d61c940f4f670a7b64a9b3920023bbf400dd3f0c0c33f367f099ff125b",
+      "mtime": 1776342315,
+      "normalized_title": "spmdm enhancing masked diffusion models through simplifying sampling path"
+    },
+    "papers/metadata/NeurIPS/2025/split-gibbs-discrete-diffusion-posterior-sampling.raw.md": {
+      "sha256": "6352c5bf639805b81cdfefe03218020808be736c887c37280334ebebc1a48ec6",
+      "mtime": 1776342315,
+      "normalized_title": "split gibbs discrete diffusion posterior sampling"
+    },
+    "papers/metadata/NeurIPS/2025/informed-correctors-for-discrete-diffusion-models.raw.md": {
+      "sha256": "35407da67ff45dd6510f4a8a612ce37dc0ed84e30e3d81d8fd7c751168d253ba",
+      "mtime": 1776342316,
+      "normalized_title": "informed correctors for discrete diffusion models"
+    },
+    "papers/metadata/NeurIPS/2025/diffusion-beats-autoregressive-in-data-constrained-settings.raw.md": {
+      "sha256": "28f72752d134e7e5527c21d8a3261869d76b51ea226c625524711190fc7f7641",
+      "mtime": 1776342316,
+      "normalized_title": "diffusion beats autoregressive in data constrained settings"
+    },
+    "papers/metadata/NeurIPS/2025/breaking-ar-s-sampling-bottleneck-provable-acceleration-via-.raw.md": {
+      "sha256": "18c4f9bbdee30179477d899424a93e83748b8da1a291deeb9e1d5668c8169234",
+      "mtime": 1776342316,
+      "normalized_title": "breaking ar s sampling bottleneck provable acceleration via diffusion language models"
+    },
+    "papers/metadata/NeurIPS/2025/don-t-let-it-fade-preserving-edits-in-diffusion-language-mod.raw.md": {
+      "sha256": "2b4620e6b638a32db21eb4271ca9a2f2de2251591c0522fe133dfe26e4a9eb9d",
+      "mtime": 1776342316,
+      "normalized_title": "don t let it fade preserving edits in diffusion language models via token timestep allocation"
+    },
+    "papers/metadata/NeurIPS/2025/masked-diffusion-models-as-energy-minimization.raw.md": {
+      "sha256": "5b663b2089ae2c83af41ee74652b2ebe4096a83cc6c7171a562d70d5a225718a",
+      "mtime": 1776342316,
+      "normalized_title": "masked diffusion models as energy minimization"
+    },
+    "papers/metadata/NeurIPS/2025/theoretical-benefit-and-limitation-of-diffusion-language-mod.raw.md": {
+      "sha256": "7c6cfdf7816b2baf492d87c303cac72a215251da3137bd9d552bbfc21bd0c2b7",
+      "mtime": 1776342317,
+      "normalized_title": "theoretical benefit and limitation of diffusion language model"
+    },
+    "papers/metadata/NeurIPS/2025/cross-domain-graph-data-scaling-a-showcase-with-diffusion-mo.raw.md": {
+      "sha256": "d14001c1973ea5d4eadb504dbeb5dcd7adc969bcb2d4e1b7cb6b45226a50cb14",
+      "mtime": 1776342317,
+      "normalized_title": "cross domain graph data scaling a showcase with diffusion models"
+    },
+    "papers/metadata/NeurIPS/2025/absorb-and-converge-provable-convergence-guarantee-for-absor.raw.md": {
+      "sha256": "a7dd4cb05431e80deca4ea62e35736fe1e0db44ffb70c78d8930a1d5296f8816",
+      "mtime": 1776342317,
+      "normalized_title": "absorb and converge provable convergence guarantee for absorbing discrete diffusion models"
+    },
+    "papers/metadata/NeurIPS/2025/discrete-diffusion-models-novel-analysis-and-new-sampler-gua.raw.md": {
+      "sha256": "a0ce6416e85d90694ce2357c7324de6ec6f8f68178a68b526912d096b982457e",
+      "mtime": 1776342317,
+      "normalized_title": "discrete diffusion models novel analysis and new sampler guarantees"
+    },
+    "papers/metadata/NeurIPS/2025/accelerated-sampling-from-masked-diffusion-models-via-entrop.raw.md": {
+      "sha256": "01bf26693d5bb21f65429afe07e6a40f6ff1ff04e32d06f6626d8eea6a268d91",
+      "mtime": 1776342317,
+      "normalized_title": "accelerated sampling from masked diffusion models via entropy bounded unmasking"
+    },
+    "papers/metadata/NeurIPS/2025/fast-solvers-for-discrete-diffusion-models-theory-and-applic.raw.md": {
+      "sha256": "cde1a621945b8f911a7631e50098d48929118e3ecb932b6acfbf4ff49c2c1009",
+      "mtime": 1776342318,
+      "normalized_title": "fast solvers for discrete diffusion models theory and applications of high order algorithms"
+    },
+    "papers/metadata/NeurIPS/2025/efficient-semantic-uncertainty-quantification-in-language-mo.raw.md": {
+      "sha256": "b8f35b2e020c6adfc9cfbc58ce887f3f3cf49b22ec9bee0f0f4858f3ec1d5df5",
+      "mtime": 1776342318,
+      "normalized_title": "efficient semantic uncertainty quantification in language models via diversity steered sampling"
+    },
+    "papers/metadata/NeurIPS/2025/neurosymbolic-diffusion-models.raw.md": {
+      "sha256": "26982178ea3db6cdf70fada4aa6532056c2019658dddd4f82780ca9c7000f305",
+      "mtime": 1776342318,
+      "normalized_title": "neurosymbolic diffusion models"
+    },
+    "papers/metadata/NeurIPS/2025/continuous-diffusion-model-for-language-modeling.raw.md": {
+      "sha256": "fd5293e47c843d62f66cfa32e6f893ea03c1975a827fa1407c414ed398544b6a",
+      "mtime": 1776342318,
+      "normalized_title": "continuous diffusion model for language modeling"
+    },
+    "papers/metadata/NeurIPS/2025/steering-generative-models-with-experimental-data-for-protei.raw.md": {
+      "sha256": "f829f5105f957708f996371e9249a1c0f4a4175b2337107e927c372fd429014c",
+      "mtime": 1776342319,
+      "normalized_title": "steering generative models with experimental data for protein fitness optimization"
+    },
+    "papers/metadata/NeurIPS/2025/reinforcing-the-diffusion-chain-of-lateral-thought-with-diff.raw.md": {
+      "sha256": "86a114c6cc0fe86787c73bb0433542a4438e0eb0b92c0b7f325f48446d558d09",
+      "mtime": 1776342319,
+      "normalized_title": "reinforcing the diffusion chain of lateral thought with diffusion language models"
+    },
+    "papers/metadata/NeurIPS/2025/fine-tuning-discrete-diffusion-models-with-policy-gradient-m.raw.md": {
+      "sha256": "1efaf1f1c27f8386d0c148be5e92b36cfe7b0dc8a22906c464e8d4fbd6048a03",
+      "mtime": 1776342319,
+      "normalized_title": "fine tuning discrete diffusion models with policy gradient methods"
+    },
+    "papers/metadata/NeurIPS/2025/glid-2-e-a-gradient-free-lightweight-fine-tune-approach-for-.raw.md": {
+      "sha256": "9569eb98a9edc4b09dfcf521b91687ade3816d81aa927deb0f8626881af23e7a",
+      "mtime": 1776342319,
+      "normalized_title": "glid 2 e a gradient free lightweight fine tune approach for discrete biological sequence design"
+    },
+    "papers/metadata/NeurIPS/2025/stead-robust-provably-secure-linguistic-steganography-with-d.raw.md": {
+      "sha256": "a41e1d3a9b60f263be40e6ebc0aa820c1ba780ec1b0e5aea6288fcdb84666219",
+      "mtime": 1776342319,
+      "normalized_title": "stead robust provably secure linguistic steganography with diffusion language model"
+    },
+    "papers/metadata/NeurIPS/2025/reinforced-context-order-recovery-for-adaptive-reasoning-and.raw.md": {
+      "sha256": "fbadaf532e53e4f412259221f4c9f76546776d5dd8dac645b876de122bda39c6",
+      "mtime": 1776342320,
+      "normalized_title": "reinforced context order recovery for adaptive reasoning and planning"
+    },
+    "papers/metadata/NeurIPS/2025/adaptive-classifier-free-guidance-via-dynamic-low-confidence.raw.md": {
+      "sha256": "4a3a32e52aa76a88ef7e3d71fbb41a3e7d6c3fd9e5ae5aabbabd2dce629677e7",
+      "mtime": 1776342320,
+      "normalized_title": "adaptive classifier free guidance via dynamic low confidence masking"
+    },
+    "papers/metadata/NeurIPS/2025/dkv-cache-the-cache-for-diffusion-language-models.raw.md": {
+      "sha256": "96e2a1ad7cd56f155a5ac7ee1a6b90d32c3000defd19f3fc21a4c315a2d484cb",
+      "mtime": 1776342320,
+      "normalized_title": "dkv cache the cache for diffusion language models"
+    },
+    "papers/metadata/NeurIPS/2025/mmada-multimodal-large-diffusion-language-models.raw.md": {
+      "sha256": "ff28083f9a750937f5f58a5c4581bf8f57b2692b507fa693abe05bd2ffa007fe",
+      "mtime": 1776342320,
+      "normalized_title": "mmada multimodal large diffusion language models"
+    },
+    "papers/metadata/NeurIPS/2025/anchored-diffusion-language-model.raw.md": {
+      "sha256": "41b1e945a258559c5545835e44bf8cf7b6595acd45ff3d277e49edf55c12c898",
+      "mtime": 1776342320,
+      "normalized_title": "anchored diffusion language model"
+    },
+    "papers/metadata/NeurIPS/2025/beyond-masked-and-unmasked-discrete-diffusion-models-via-par.raw.md": {
+      "sha256": "8e1be6e2fd8dc8decd1c40de5c514327f748d079ac72dd4efc2fcd99bd70f88f",
+      "mtime": 1776342321,
+      "normalized_title": "beyond masked and unmasked discrete diffusion models via partial masking"
+    },
+    "papers/metadata/ICML/2025/train-for-the-worst-plan-for-the-best-understanding-token-or.raw.md": {
+      "sha256": "bce62c57f289451b01ad3db5a7de949784cff5c57da0d59398707c9aff1e21c3",
+      "mtime": 1776342323,
+      "normalized_title": "train for the worst plan for the best understanding token ordering in masked diffusions"
+    },
+    "papers/metadata/ICML/2025/omiad-one-step-adaptive-masked-diffusion-model-for-multi-cla.raw.md": {
+      "sha256": "52002bcbbabc293bf41adba3cc4566782d9769173883642b04296d359d48ff38",
+      "mtime": 1776342323,
+      "normalized_title": "omiad one step adaptive masked diffusion model for multi class anomaly detection via adversarial distillation"
+    },
+    "papers/metadata/ICML/2025/the-diffusion-duality.raw.md": {
+      "sha256": "1a426ccaa18954e026b7c0a585ba0139ba6fe461cdbbfb4d37c8ed71bad061f0",
+      "mtime": 1776342323,
+      "normalized_title": "the diffusion duality"
+    },
+    "papers/metadata/ICML/2025/diffusion-on-language-model-encodings-for-protein-sequence-g.raw.md": {
+      "sha256": "38807a95efc0f312eb1a8a29e3ad42499d9206f26d6a6b35f697b1857c14ac55",
+      "mtime": 1776342323,
+      "normalized_title": "diffusion on language model encodings for protein sequence generation"
+    },
+    "papers/metadata/ICML/2025/tractable-transformers-for-flexible-conditional-generation.raw.md": {
+      "sha256": "7fec4beaa22480f0d98546ebf6a65d8c4d1ce7c277a136789e05cd70f154f6ff",
+      "mtime": 1776342323,
+      "normalized_title": "tractable transformers for flexible conditional generation"
+    },
+    "papers/metadata/ICML/2025/genmol-a-drug-discovery-generalist-with-discrete-diffusion.raw.md": {
+      "sha256": "08830eff8c09c0be7c34b812c0ae427a1597af993535c906c90617b15c713a2f",
+      "mtime": 1776342324,
+      "normalized_title": "genmol a drug discovery generalist with discrete diffusion"
+    },
+    "papers/metadata/ICML/2025/sketchdnn-joint-continuous-discrete-diffusion-for-cad-sketch.raw.md": {
+      "sha256": "c17a84ce32206d342128aeeea086c60119cdd7ef7b90ee6bff1c0681b79564e6",
+      "mtime": 1776342324,
+      "normalized_title": "sketchdnn joint continuous discrete diffusion for cad sketch generation"
+    },
+    "papers/metadata/ICML/2025/simple-and-critical-iterative-denoising-a-recasting-of-discr.raw.md": {
+      "sha256": "2c47a09768f09c4110b936b101e6e4f44c7b16a108608326272718f047125bd1",
+      "mtime": 1776342324,
+      "normalized_title": "simple and critical iterative denoising a recasting of discrete diffusion in graph generation"
+    },
+    "papers/metadata/ICML/2025/effective-and-efficient-masked-image-generation-models.raw.md": {
+      "sha256": "402f231e2cb450e71e8bbb2ae055423d1679bb92759b0ed6ef18ee5fea528f0a",
+      "mtime": 1776342324,
+      "normalized_title": "effective and efficient masked image generation models"
+    },
+    "papers/metadata/ICML/2025/retrieval-augmented-zero-shot-enzyme-generation-for-specifie.raw.md": {
+      "sha256": "e5a755629eaf231c339e366a76712a3376bed29faf620b8b2cc08b1cac919cf3",
+      "mtime": 1776342324,
+      "normalized_title": "retrieval augmented zero shot enzyme generation for specified substrate"
+    },
+    "papers/metadata/ICML/2025/generalized-interpolating-discrete-diffusion.raw.md": {
+      "sha256": "cc6648448412844b81933300e17ca111b8c39d69c1427f54332abd0ce3020ca4",
+      "mtime": 1776342325,
+      "normalized_title": "generalized interpolating discrete diffusion"
+    },
+    "papers/metadata/ICML/2025/latent-thought-models-with-variational-bayes-inference-time-.raw.md": {
+      "sha256": "25f057234c7fde8d56a3f546b8932b9a74d83bf5d4cbc199f0b37547e9a003ab",
+      "mtime": 1776342325,
+      "normalized_title": "latent thought models with variational bayes inference time computation"
+    },
+    "papers/metadata/ICML/2025/distillation-of-discrete-diffusion-through-dimensional-corre.raw.md": {
+      "sha256": "8e223d0e677c6c5648baae65b7e1fd2eac331598f6e92ca11c5d678b1763754c",
+      "mtime": 1776342325,
+      "normalized_title": "distillation of discrete diffusion through dimensional correlations"
+    },
+    "papers/metadata/ICML/2025/cfp-gen-combinatorial-functional-protein-generation-via-diff.raw.md": {
+      "sha256": "2ec977409ce14e2f69152baa2356f5085f9d210fa362c77d3e9553b86f92dfd3",
+      "mtime": 1776342325,
+      "normalized_title": "cfp gen combinatorial functional protein generation via diffusion language models"
+    },
+    "papers/metadata/ICML/2025/target-concrete-score-matching-a-holistic-framework-for-disc.raw.md": {
+      "sha256": "f176be894f2ea095c26ec092189b9bd967043c10eece669b852fab849f4118fa",
+      "mtime": 1776342325,
+      "normalized_title": "target concrete score matching a holistic framework for discrete diffusion"
+    },
+    "papers/metadata/ICML/2025/efficient-generative-modeling-with-residual-vector-quantizat.raw.md": {
+      "sha256": "2e8ba0b7fcc284c2df041ae8c4b4782563a981fb1e1ae935f87a948357ea91b5",
+      "mtime": 1776342326,
+      "normalized_title": "efficient generative modeling with residual vector quantization based tokens"
+    },
+    "papers/metadata/ICML/2025/peptune-de-novo-generation-of-therapeutic-peptides-with-mult.raw.md": {
+      "sha256": "fa2b4555191e01c6d3cd076760e804e434277a2cde0ac2cba35e432ef0bc6761",
+      "mtime": 1776342326,
+      "normalized_title": "peptune de novo generation of therapeutic peptides with multi objective guided discrete diffusion"
+    },
+    "papers/metadata/ICML/2025/emotional-face-to-speech.raw.md": {
+      "sha256": "216790c4ab562dbe4a30c5e600e9926f569603a570eb7b34e0d312128b2a9dc6",
+      "mtime": 1776342326,
+      "normalized_title": "emotional face to speech"
+    },
+    "papers/metadata/ACL/2025/segment-level-diffusion-a-framework-for-controllable-long-fo.raw.md": {
+      "sha256": "9f0b40792be432dee4e05a7fcbc4f8546aa4faeb3bdebf5d5d3b40e914c16dbf",
+      "mtime": 1776342327,
+      "normalized_title": "segment level diffusion a framework for controllable long form generation with diffusion language models"
+    },
+    "papers/metadata/ACL/2025/unifying-continuous-and-discrete-text-diffusion-with-non-sim.raw.md": {
+      "sha256": "87398c40acc39fb66bd412b1063c22a9b46b3cbb5fd489117f91609cf45db213",
+      "mtime": 1776342327,
+      "normalized_title": "unifying continuous and discrete text diffusion with non simultaneous diffusion processes"
+    },
+    "papers/metadata/ACL/2025/planning-with-diffusion-models-for-target-oriented-dialogue-.raw.md": {
+      "sha256": "d1f19e5985204e6c3f6dcc33ff2047782bb1877d6d0cd0c8dd01dc1f4bb3acdb",
+      "mtime": 1776342327,
+      "normalized_title": "planning with diffusion models for target oriented dialogue systems"
+    },
+    "papers/metadata/ACL/2025/tess-2-a-large-scale-generalist-diffusion-language-model.raw.md": {
+      "sha256": "8312ec53163586321cedb1d787172c8088ca731b453cb36243e2cafd79d40082",
+      "mtime": 1776342327,
+      "normalized_title": "tess 2 a large scale generalist diffusion language model"
+    },
+    "papers/metadata/ACL/2025/editext-controllable-coarse-to-fine-text-editing-with-diffus.raw.md": {
+      "sha256": "38178f044e1b694a671ed95c7cd88044b9c3e7d562d2f92fc6de19f3e9f4d5c8",
+      "mtime": 1776342327,
+      "normalized_title": "editext controllable coarse to fine text editing with diffusion language models"
+    },
+    "papers/metadata/EMNLP/2025/diffusion-vs-autoregressive-language-models-a-text-embedding.raw.md": {
+      "sha256": "8abcba2901176e10e939b7fe7c8c2e866392bd573e989567ee460fa82711ad3a",
+      "mtime": 1776342327,
+      "normalized_title": "diffusion vs autoregressive language models a text embedding perspective"
+    },
+    "papers/metadata/EMNLP/2025/conditional-mask-discrete-diffusion-language-model.raw.md": {
+      "sha256": "e7882651127ab6e26b80751aeeebdbcface48f24d8a3f7d31f7d1dc87d192b83",
+      "mtime": 1776342327,
+      "normalized_title": "conditional mask discrete diffusion language model"
+    },
+    "papers/metadata/EMNLP/2025/generative-or-discriminative-revisiting-text-classification-.raw.md": {
+      "sha256": "1bcf625f0dbeacd451c71507f1eae0bdbbebd48eaa51d53c895dca2fc614ded6",
+      "mtime": 1776342327,
+      "normalized_title": "generative or discriminative revisiting text classification in the era of transformers"
+    },
+    "papers/metadata/EMNLP/2025/flexible-length-text-infilling-for-discrete-diffusion-models.raw.md": {
+      "sha256": "2002a8ab1013de2194d225f8d7c90807367eb9788fb854822603c544c1af2f6d",
+      "mtime": 1776342327,
+      "normalized_title": "flexible length text infilling for discrete diffusion models"
+    },
+    "papers/metadata/EMNLP/2025/reward-weighted-sampling-enhancing-non-autoregressive-charac.raw.md": {
+      "sha256": "014682b23560cc78af0d96a01dc6532859da30ae87aa950204a26253e3af6b8f",
+      "mtime": 1776342327,
+      "normalized_title": "reward weighted sampling enhancing non autoregressive characteristics in masked diffusion llms"
+    },
+    "papers/metadata/ICLR/2024/towards-aligned-layout-generation-via-diffusion-model-with-a.raw.md": {
+      "sha256": "32dc907a3fbcb8f4da83b286496c405080e9f3194378d650a876078e3a94f9be",
+      "mtime": 1776342330,
+      "normalized_title": "towards aligned layout generation via diffusion model with aesthetic constraints"
+    },
+    "papers/metadata/ICLR/2024/copilot4d-learning-unsupervised-world-models-for-autonomous-.raw.md": {
+      "sha256": "1d6840310a29fa6d9238e6d22f87caafdec1d9ff411645146f3125d30300e882",
+      "mtime": 1776342330,
+      "normalized_title": "copilot4d learning unsupervised world models for autonomous driving via discrete diffusion"
+    },
+    "papers/metadata/NeurIPS/2024/discrete-flow-matching.raw.md": {
+      "sha256": "f5cc9d904f0ca11dac896706d42ff49fb6830bb266f0dfd14f9d4228c46d9385",
+      "mtime": 1776342331,
+      "normalized_title": "discrete flow matching"
+    },
+    "papers/metadata/NeurIPS/2024/simple-and-effective-masked-diffusion-language-models.raw.md": {
+      "sha256": "278087c0ea0fa9e6dd0b287add36d785c8b6e28c88cfe6fcb38146dccf076725",
+      "mtime": 1776342331,
+      "normalized_title": "simple and effective masked diffusion language models"
+    },
+    "papers/metadata/NeurIPS/2024/diffusion-of-thought-chain-of-thought-reasoning-in-diffusion.raw.md": {
+      "sha256": "0884fed45e6837a16ff2dd2d4dc25815c4c232f5e633ae11087e5e50c9e97e92",
+      "mtime": 1776342331,
+      "normalized_title": "diffusion of thought chain of thought reasoning in diffusion language models"
+    },
+    "papers/metadata/NeurIPS/2024/fast-sampling-via-discrete-non-markov-diffusion-models-with-.raw.md": {
+      "sha256": "b3759a98d98d315daf7f6a5cf225b2403552867a88a4e10ac53938309b63db6e",
+      "mtime": 1776342331,
+      "normalized_title": "fast sampling via discrete non markov diffusion models with predetermined transition time"
+    },
+    "papers/metadata/NeurIPS/2024/simplified-and-generalized-masked-diffusion-for-discrete-dat.raw.md": {
+      "sha256": "5f0d3a52967f7a5b329c2f0d1db9eb28a153c9df92bd45cc997ace30aa66f17d",
+      "mtime": 1776342332,
+      "normalized_title": "simplified and generalized masked diffusion for discrete data"
+    },
+    "papers/metadata/NeurIPS/2024/discrete-modeling-via-boundary-conditional-diffusion-process.raw.md": {
+      "sha256": "deeedf5072bf4022c5085ba62d3b29fa39ce93b1443f8814280fd8a8309f36cd",
+      "mtime": 1776342332,
+      "normalized_title": "discrete modeling via boundary conditional diffusion processes"
+    },
+    "papers/metadata/NeurIPS/2024/learning-an-actionable-discrete-diffusion-policy-via-large-s.raw.md": {
+      "sha256": "23738e179369af923036ef850c1e3822474af969464aef88a8024832a72cb0d4",
+      "mtime": 1776342332,
+      "normalized_title": "learning an actionable discrete diffusion policy via large scale actionless video pre training"
+    },
+    "papers/metadata/NeurIPS/2024/amortizing-intractable-inference-in-diffusion-models-for-vis.raw.md": {
+      "sha256": "eec643b077d9b79a31dd833e061c37c69ef59a5ea71196c66a6a82202418088f",
+      "mtime": 1776342332,
+      "normalized_title": "amortizing intractable inference in diffusion models for vision language and control"
+    },
+    "papers/metadata/NeurIPS/2024/text-di-2-text-pose-discrete-diffusion-model-for-occluded-3d.raw.md": {
+      "sha256": "0392a2a9218f2602e30980c36526767b52c3c36c95fe7af7aa12627c3b587a18",
+      "mtime": 1776342333,
+      "normalized_title": "text di 2 text pose discrete diffusion model for occluded 3d human pose estimation"
+    },
+    "papers/metadata/NeurIPS/2024/categorical-flow-matching-on-statistical-manifolds.raw.md": {
+      "sha256": "565d411d027ba1b11c5f8aa8fbe7ec5d1953327f4e523e22d0e16d6220187695",
+      "mtime": 1776342333,
+      "normalized_title": "categorical flow matching on statistical manifolds"
+    },
+    "papers/metadata/NeurIPS/2024/synergistic-dual-spatial-aware-generation-of-image-to-text-a.raw.md": {
+      "sha256": "22b924e259b766e826779fa52c2c74b170a6d5802d2b4907c0b5e0b49bbafa93",
+      "mtime": 1776342333,
+      "normalized_title": "synergistic dual spatial aware generation of image to text and text to image"
+    },
+    "papers/metadata/NeurIPS/2024/mc-dit-contextual-enhancement-via-clean-to-clean-reconstruct.raw.md": {
+      "sha256": "120da68f00907818f6d62e059086c2ec8e0bf545e822633be39b2c0eeccc12df",
+      "mtime": 1776342333,
+      "normalized_title": "mc dit contextual enhancement via clean to clean reconstruction for masked diffusion models"
+    },
+    "papers/metadata/ICML/2024/discrete-diffusion-modeling-by-estimating-the-ratios-of-the-.raw.md": {
+      "sha256": "0870cf77dbaa505ab647ef55d9a6109a009bfd9f2541b4f58bd101283f0c564e",
+      "mtime": 1776342335,
+      "normalized_title": "discrete diffusion modeling by estimating the ratios of the data distribution"
+    },
+    "papers/metadata/ICML/2024/stochastic-conditional-diffusion-models-for-robust-semantic-.raw.md": {
+      "sha256": "d73aa20f55287f3903f408d5d126a9a8ca7d32f2c81e769b2885be1d0a6a4c8a",
+      "mtime": 1776342335,
+      "normalized_title": "stochastic conditional diffusion models for robust semantic image synthesis"
+    },
+    "papers/metadata/ICML/2024/diffuse-sample-project-plug-and-play-controllable-graph-gene.raw.md": {
+      "sha256": "8cf887c39bf056657d7e0d055a280e4f666b8196d12e842909f0958964d4e0ca",
+      "mtime": 1776342335,
+      "normalized_title": "diffuse sample project plug and play controllable graph generation"
+    },
+    "papers/metadata/ICML/2024/diffusion-language-models-are-versatile-protein-learners.raw.md": {
+      "sha256": "f87e36eaf547e275e1b48e6c5f79a92792115797c752b7d9103d709bc8a66c20",
+      "mtime": 1776342335,
+      "normalized_title": "diffusion language models are versatile protein learners"
+    },
+    "papers/metadata/ICML/2024/generative-flows-on-discrete-state-spaces-enabling-multimoda.raw.md": {
+      "sha256": "a54f85a941ade21f7dd8ad7d157992297cb7bd944b97fba019ee2f7123330b2a",
+      "mtime": 1776342335,
+      "normalized_title": "generative flows on discrete state spaces enabling multimodal flows with applications to protein co design"
+    },
+    "papers/metadata/ICML/2024/dirichlet-flow-matching-with-applications-to-dna-sequence-de.raw.md": {
+      "sha256": "e9ab694ee95160d96f6f2d6d8c43f5825f69bfb5740e82418197de42eee5a7d6",
+      "mtime": 1776342336,
+      "normalized_title": "dirichlet flow matching with applications to dna sequence design"
+    },
+    "papers/metadata/ICML/2024/cross-view-masked-diffusion-transformers-for-person-image-sy.raw.md": {
+      "sha256": "98cc3aaa26c0196346131f70b704637b2798e40dc28ddec57d5c28fbcda27b47",
+      "mtime": 1776342336,
+      "normalized_title": "cross view masked diffusion transformers for person image synthesis"
+    },
+    "papers/metadata/EMNLP/2024/an-effective-deployment-of-diffusion-lm-for-data-augmentatio.raw.md": {
+      "sha256": "91231c8c07f6b1c9465524bb07b09940eace7ea73666640bfce1324b349a7146",
+      "mtime": 1776342337,
+      "normalized_title": "an effective deployment of diffusion lm for data augmentation in low resource sentiment classification"
+    }
+  },
+  "cursors": {
+    "openreview:ICLR.cc/2026/Conference": {
+      "last_run": "2026-04-16T21:25:01+09:00"
+    },
+    "openreview:NeurIPS.cc/2026/Conference": {
+      "last_run": "2026-04-16T21:25:01+09:00"
+    },
+    "openreview:ICML.cc/2026/Conference": {
+      "last_run": "2026-04-16T21:25:01+09:00"
+    },
+    "openreview:ICLR.cc/2025/Conference": {
+      "last_run": "2026-04-16T21:25:10+09:00"
+    },
+    "openreview:NeurIPS.cc/2025/Conference": {
+      "last_run": "2026-04-16T21:25:21+09:00"
+    },
+    "openreview:ICML.cc/2025/Conference": {
+      "last_run": "2026-04-16T21:25:26+09:00"
+    },
+    "anthology:acl:2025": {
+      "last_run": "2026-04-16T21:25:27+09:00",
+      "year": 2025
+    },
+    "anthology:emnlp:2025": {
+      "last_run": "2026-04-16T21:25:27+09:00",
+      "year": 2025
+    },
+    "anthology:naacl:2025": {
+      "last_run": "2026-04-16T21:25:27+09:00",
+      "year": 2025
+    },
+    "openreview:ICLR.cc/2024/Conference": {
+      "last_run": "2026-04-16T21:25:30+09:00"
+    },
+    "openreview:NeurIPS.cc/2024/Conference": {
+      "last_run": "2026-04-16T21:25:33+09:00"
+    },
+    "openreview:ICML.cc/2024/Conference": {
+      "last_run": "2026-04-16T21:25:36+09:00"
+    },
+    "anthology:acl:2024": {
+      "last_run": "2026-04-16T21:25:36+09:00",
+      "year": 2024
+    },
+    "anthology:emnlp:2024": {
+      "last_run": "2026-04-16T21:25:37+09:00",
+      "year": 2024
+    },
+    "anthology:naacl:2024": {
+      "last_run": "2026-04-16T21:25:37+09:00",
+      "year": 2024
+    }
+  }
+}

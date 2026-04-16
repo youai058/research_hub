@@ -1,8 +1,8 @@
 {
   "version": 1,
   "source_file": "/home1/irteam/sw/research_hub/research/loop_state.json",
-  "source_sha": "78a16f8a60f8a89e83a5bff496d271afcdc3e9a5996ce07f65d7d3d28a2c2926",
-  "extracted_at": "2026-04-16T11:23:22+09:00",
+  "source_sha": "7cab70d3d3e49f5ab34a0573be6ba51d6a36ae7946959afdd97db316bf6cfef9",
+  "extracted_at": "2026-04-16T21:25:52+09:00",
   "author_agent": "loop_state.py",
   "nodes": [
     {
@@ -521,6 +521,160 @@
         "slug": "2026-04-16_diffusion-llm",
         "event": "stage-completed",
         "at": "2026-04-16T11:23:22+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-diffusion-llm-papers-v3-a-stage-enter",
+      "type": "LoopStage",
+      "name": "papers v3 A/null (stage-enter)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 3,
+        "inner_phase": "A",
+        "sub_phase": "null",
+        "slug": "2026-04-16_diffusion-llm",
+        "event": "stage-enter",
+        "at": "2026-04-16T17:22:59+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-diffusion-llm-papers-v3-b-inner-advance",
+      "type": "LoopStage",
+      "name": "papers v3 B/null (inner-advance)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 3,
+        "inner_phase": "B",
+        "sub_phase": "null",
+        "slug": "2026-04-16_diffusion-llm",
+        "event": "inner-advance",
+        "at": "2026-04-16T17:22:59+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-diffusion-llm-papers-v3-c-inner-advance",
+      "type": "LoopStage",
+      "name": "papers v3 C/A-1 (inner-advance)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 3,
+        "inner_phase": "C",
+        "sub_phase": "A-1",
+        "slug": "2026-04-16_diffusion-llm",
+        "event": "inner-advance",
+        "at": "2026-04-16T17:26:31+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-diffusion-llm-papers-v3-c-sub-advance",
+      "type": "LoopStage",
+      "name": "papers v3 C/A-2 (sub-advance)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 3,
+        "inner_phase": "C",
+        "sub_phase": "A-2",
+        "slug": "2026-04-16_diffusion-llm",
+        "event": "sub-advance",
+        "at": "2026-04-16T17:59:15+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-diffusion-llm-papers-v3-completed-stage-completed",
+      "type": "LoopStage",
+      "name": "papers v3 completed/A-3 (stage-completed)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 3,
+        "inner_phase": "completed",
+        "sub_phase": "A-3",
+        "slug": "2026-04-16_diffusion-llm",
+        "event": "stage-completed",
+        "at": "2026-04-16T18:14:17+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-diffusion-llm-papers-v4-a-stage-enter",
+      "type": "LoopStage",
+      "name": "papers v4 A/null (stage-enter)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 4,
+        "inner_phase": "A",
+        "sub_phase": "null",
+        "slug": "2026-04-16_diffusion-llm",
+        "event": "stage-enter",
+        "at": "2026-04-16T18:14:17+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-diffusion-llm-papers-v4-completed-stage-completed",
+      "type": "LoopStage",
+      "name": "papers v4 completed/null (stage-completed)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 4,
+        "inner_phase": "completed",
+        "sub_phase": "null",
+        "slug": "2026-04-16_diffusion-llm",
+        "event": "stage-completed",
+        "at": "2026-04-16T20:39:41+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-discrete-diffusion-llm-vs-ar-lm-comparison-papers-v1-a-stage-enter",
+      "type": "LoopStage",
+      "name": "papers v1 A/null (stage-enter)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 1,
+        "inner_phase": "A",
+        "sub_phase": "null",
+        "slug": "2026-04-16_discrete-diffusion-llm-vs-ar-lm-comparison",
+        "event": "stage-enter",
+        "at": "2026-04-16T21:16:22+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-discrete-diffusion-llm-vs-ar-lm-comparison-papers-v1-b-inner-advance",
+      "type": "LoopStage",
+      "name": "papers v1 B/null (inner-advance)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 1,
+        "inner_phase": "B",
+        "sub_phase": "null",
+        "slug": "2026-04-16_discrete-diffusion-llm-vs-ar-lm-comparison",
+        "event": "inner-advance",
+        "at": "2026-04-16T21:23:17+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-discrete-diffusion-llm-vs-ar-lm-comparison-papers-v1-c-inner-advance",
+      "type": "LoopStage",
+      "name": "papers v1 C/A-1 (inner-advance)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 1,
+        "inner_phase": "C",
+        "sub_phase": "A-1",
+        "slug": "2026-04-16_discrete-diffusion-llm-vs-ar-lm-comparison",
+        "event": "inner-advance",
+        "at": "2026-04-16T21:23:17+09:00"
+      }
+    },
+    {
+      "id": "loop:2026-04-16-discrete-diffusion-llm-vs-ar-lm-comparison-papers-v1-c-sub-advance",
+      "type": "LoopStage",
+      "name": "papers v1 C/A-2 (sub-advance)",
+      "meta": {
+        "stage": "papers",
+        "stage_version": 1,
+        "inner_phase": "C",
+        "sub_phase": "A-2",
+        "slug": "2026-04-16_discrete-diffusion-llm-vs-ar-lm-comparison",
+        "event": "sub-advance",
+        "at": "2026-04-16T21:25:52+09:00"
       }
     }
   ],

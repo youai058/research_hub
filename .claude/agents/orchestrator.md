@@ -85,9 +85,10 @@ STAGE_SUBPHASES = {
     첫 줄(`collect_abstracts.py`)은 실제 shell 호출이고, 마지막 줄은 **paper-triage 에이전트에 건네는 argv 계약**이다 (PATH의 executable이 아님 — agent dispatch prompt에 그대로 포함).
 
     ```bash
-    # shell: abstract 번들링
+    # shell: abstract 번들링 (slug-scoped — /tmp 하드코딩 금지)
     python3 .claude/skills/paper-triage/scripts/collect_abstracts.py \
-        --glob "papers/metadata/**/*.raw.md" > /tmp/triage_input.json
+        --glob "papers/metadata/**/*.raw.md" \
+        -o research/plans/papers/<slug>/v<N>/triage_input.json
     ```
 
     ```text

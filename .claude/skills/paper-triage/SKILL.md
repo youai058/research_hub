@@ -18,11 +18,12 @@ paper-hunter가 수집한 `raw.md` 풀을 현재 연구 주제 대비 관련도�
 ## 호출 예시
 
 ```bash
-# 기본 실행
+# 기본 실행 — 출력은 slug-scoped plan 디렉토리에 저장 (/tmp 금지)
 python3 .claude/skills/paper-triage/scripts/collect_abstracts.py \
-    --glob "papers/metadata/**/*.raw.md" > /tmp/triage_input.json
+    --glob "papers/metadata/**/*.raw.md" \
+    -o research/plans/papers/<slug>/v<N>/triage_input.json
 
-# agent가 /tmp/triage_input.json을 Read해서 스코어링
+# agent가 triage_input.json을 Read해서 스코어링
 # → threshold 3.0 이상 path 목록을 stdout에 한 줄씩 출력
 # → topic_log.py append로 research/topics/<slug>.md 갱신
 ```

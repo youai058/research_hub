@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "created": "2026-04-16T21:05:00+09:00",
+  "raw_input": "LLDM에서 분석 논문 찾아줘.",
+  "refined_topic": "Discrete Diffusion Language Models vs Autoregressive LMs: comparison, analysis, and methods",
+  "triage_context": {
+    "core_question": "Discrete diffusion 기반 텍스트 생성 모델(masked diffusion 포함)이 autoregressive LM 대비 어떤 성능·특성 차이를 보이며, 이를 개선하는 방법론은 무엇인가?",
+    "include": [
+      "discrete diffusion for text generation",
+      "masked diffusion language models",
+      "AR vs diffusion LM comparison or analysis",
+      "new architectures or training methods for diffusion LLMs"
+    ],
+    "exclude": [
+      "image or video diffusion models (Stable Diffusion, DALL-E, Sora)",
+      "continuous diffusion for text (continuous latent space, e.g. Diffusion-LM with Gaussian noise)",
+      "non-generation tasks using diffusion (text classification, embedding)"
+    ],
+    "signal_methods": [
+      "MDLM",
+      "SEDD",
+      "D3PM",
+      "Plaid"
+    ]
+  },
+  "keyword_groups": [
+    ["diffusion language model", "diffusion large language model", "masked diffusion", "discrete diffusion"]
+  ],
+  "scope": {
+    "venues": ["NeurIPS", "AAAI", "ICLR", "ICML", "ACL", "EMNLP"],
+    "years": [2024, 2025, 2026],
+    "include_arxiv": false
+  },
+  "clarity_scores": {
+    "scope": 0.70,
+    "triage": 0.80,
+    "keywords": 0.75
+  },
+  "termination_reason": "floor",
+  "interview_rounds": 5,
+  "interview_log": [
+    {
+      "round": 1,
+      "perspectives_used": "Scope Definer",
+      "questions": "LLDM이 가리키는 대상이 무엇인가? (A) Diffusion LLM 전반 (B) LLDM 프로젝트 기반 (C) 특정 모델명",
+      "user_answer": "Diffusion Large Language Models (Masked Diffusion Model라고도 불림)",
+      "scores_after": {"scope": 0.20, "triage": 0.25, "keywords": 0.20}
+    },
+    {
+      "round": 2,
+      "perspectives_used": "Triage Sharpener",
+      "questions": "어떤 성격의 논문을 주로 모으고 싶은가? (A) 새 모델/방법론 (B) AR vs Diffusion 비교 (C) 응용 (D) 전부",
+      "user_answer": "B 또는 B를 통한 A",
+      "scores_after": {"scope": 0.20, "triage": 0.55, "keywords": 0.25}
+    },
+    {
+      "round": 3,
+      "perspectives_used": "Scope Definer",
+      "questions": "연도 범위: (A) 최근 2년 (B) 최근 3년 (C) 최근 5년 (D) 직접 지정",
+      "user_answer": "2024, 2025, 2026년도로 해줘",
+      "scores_after": {"scope": 0.70, "triage": 0.55, "keywords": 0.25}
+    },
+    {
+      "round": 4,
+      "perspectives_used": "Keyword Strategist",
+      "questions": "두 번째 키워드 축이 필요한가? 비교 축 vs 모델명 축 vs 단일 축",
+      "user_answer": "첫번째 축만: diffusion language model, diffusion large language model, masked diffusion, discrete diffusion",
+      "scores_after": {"scope": 0.70, "triage": 0.55, "keywords": 0.75}
+    },
+    {
+      "round": 5,
+      "perspectives_used": "Triage Sharpener",
+      "questions": "제외할 영역: image/video diffusion, continuous diffusion for text, non-generation tasks + landmark 논문 요청",
+      "user_answer": "3개다 제외해",
+      "scores_after": {"scope": 0.70, "triage": 0.80, "keywords": 0.75}
+    }
+  ]
+}

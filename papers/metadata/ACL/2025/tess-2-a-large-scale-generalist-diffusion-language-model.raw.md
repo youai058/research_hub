@@ -4,6 +4,7 @@ authors: ["Jaesung Tae", "Hamish Ivison", "Sachin Kumar", "Arman Cohan"]
 venue: "ACL"
 year: 2025
 venue_class: "whitelist"
+presentation_type: ""
 arxiv_id: ""
 openreview_id: ""
 anthology_id: "2025.acl-long.1029"
@@ -12,7 +13,7 @@ published: "2025"
 categories: []
 keywords: []
 venue_source: "anthology"
-hunter_fetched: "2026-04-16T12:31:10+09:00"
+hunter_fetched: "2026-04-16T21:25:27+09:00"
 ---
 
 # TESS 2: A Large-Scale Generalist Diffusion Language Model
