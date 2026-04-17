@@ -28,7 +28,7 @@ PLANNER_AGENTS = [
 ]
 
 STAGE_COMMANDS = {
-    "research-papers.md": ["A-1", "A-2", "A-3", "A-4"],
+    "research-papers.md": ["A-1", "A-1.5", "A-2", "A-3", "A-4"],
     "research-qa.md": ["B-1", "B-2"],
     "research-experiments.md": ["E-1", "E-2", "E-3"],
     "research-analyze.md": ["F-1", "F-2"],
@@ -126,28 +126,28 @@ class CommandsDispatchSubphasesAsBackgroundAgents(unittest.TestCase):
 
 
 class DocsAgentCountConsistent(unittest.TestCase):
-    def test_claude_md_says_13_agents(self):
+    def test_claude_md_says_14_agents(self):
         text = (REPO / "CLAUDE.md").read_text(encoding="utf-8")
         self.assertRegex(
             text,
-            r"13\s*에이전트",
-            "CLAUDE.md §7 must say '13 에이전트' after orchestrator removal",
+            r"14\s*에이전트",
+            "CLAUDE.md §7 must say '14 에이전트' after abstract-indexer addition",
         )
         self.assertNotIn(
-            "14 에이전트", text,
-            "CLAUDE.md must no longer say '14 에이전트'",
+            "13 에이전트", text,
+            "CLAUDE.md must no longer say '13 에이전트'",
         )
 
-    def test_harness_layout_has_13_agents(self):
+    def test_harness_layout_has_14_agents(self):
         text = (DOCS / "harness-layout.md").read_text(encoding="utf-8")
         self.assertNotIn(
-            "14 에이전트", text,
-            "docs/harness-layout.md must no longer claim 14 agents",
+            "13 에이전트", text,
+            "docs/harness-layout.md must say 14 now",
         )
-        self.assertNotRegex(
+        self.assertRegex(
             text,
-            r"(?mi)^\s*[\|\-]?\s*orchestrator\b",
-            "docs/harness-layout.md must not list the orchestrator agent",
+            r"(?mi)abstract-indexer",
+            "docs/harness-layout.md must list the abstract-indexer agent",
         )
 
     def test_lesson_appended(self):
@@ -216,6 +216,47 @@ class TokenOptimizationContract(unittest.TestCase):
     def test_chunk_helper_script_exists(self):
         p = REPO / ".claude" / "scripts" / "chunk_helper.py"
         self.assertTrue(p.exists(), f"{p} missing")
+
+
+class AbstractIndexerPresent(unittest.TestCase):
+    """A-1.5 abstract-indexer must be fully wired into the harness."""
+
+    def test_stage_subphases_contains_a15(self):
+        # Import the live constant, not a copy
+        sys.path.insert(0, str(REPO / ".claude" / "scripts"))
+        from loop_state import STAGE_SUBPHASES
+        sps = STAGE_SUBPHASES["papers"]
+        self.assertIn("A-1.5", sps,
+                      "STAGE_SUBPHASES['papers'] must contain 'A-1.5'")
+        # Must be positioned between A-1 and A-2
+        i1 = sps.index("A-1")
+        i15 = sps.index("A-1.5")
+        i2 = sps.index("A-2")
+        self.assertLess(i1, i15, "A-1.5 must come after A-1")
+        self.assertLess(i15, i2, "A-1.5 must come before A-2")
+
+    def test_abstract_indexer_agent_file_exists(self):
+        self.assertTrue((AGENTS / "abstract-indexer.md").exists(),
+                        ".claude/agents/abstract-indexer.md must exist")
+
+    def test_abstract_index_skill_dir_exists(self):
+        d = SKILLS / "abstract-index"
+        self.assertTrue(d.is_dir(), ".claude/skills/abstract-index/ must exist")
+        self.assertTrue((d / "SKILL.md").is_file(),
+                        ".claude/skills/abstract-index/SKILL.md must exist")
+        self.assertTrue((d / "scripts" / "index.py").is_file(),
+                        ".claude/skills/abstract-index/scripts/index.py must exist")
+
+    def test_retrieve_script_exists(self):
+        p = SKILLS / "paper-triage" / "scripts" / "retrieve.py"
+        self.assertTrue(p.exists(), f"{p} missing")
+
+    def test_research_papers_dispatches_a15(self):
+        text = (COMMANDS / "research-papers.md").read_text(encoding="utf-8")
+        self.assertIn("A-1.5", text,
+                      "research-papers.md must reference A-1.5 sub-phase")
+        self.assertIn("abstract-indexer", text,
+                      "research-papers.md must dispatch abstract-indexer agent")
 
 
 if __name__ == "__main__":
