@@ -5,7 +5,7 @@ argument-hint: <topic description> [--include-arxiv]  OR  --slug <existing-slug>
 
 # /research-papers
 
-Enter the `papers` stage. Four sub-phases run in Phase C: `A-1 paper-hunter → A-2 paper-triage → A-3 paper-summarizer → A-4 rag-curator`. Before those run, Phase A (PLAN) and Phase B (alignment) MUST happen, and Phase B REQUIRES a trigger phrase.
+Enter the `papers` stage. Five sub-phases run in Phase C: `A-1 paper-hunter → A-1.5 abstract-indexer → A-2 paper-triage → A-3 paper-summarizer → A-4 rag-curator`. Before those run, Phase A (PLAN) and Phase B (alignment) MUST happen, and Phase B REQUIRES a trigger phrase.
 
 **Raw input**: $ARGUMENTS
 
@@ -131,9 +131,9 @@ When the user responds after Step 4:
 
 ## Step 6 — Phase C: main session dispatches the 4 sub-phases sequentially
 
-**How to read these dispatch specs**: each bulleted block below is the payload for an `Agent(subagent_type: "<agent-name>", run_in_background: true, prompt: "...")` call. Fields under the bullets become `key: value` lines inside the prompt body; `run_in_background: true` is an Agent-tool parameter (not a prompt field); `subagent_type` is implied by the sub-phase header (A-1 → `paper-hunter`, A-2 → `paper-triage`, A-3 → `paper-summarizer`, A-4 → `rag-curator`).
+**How to read these dispatch specs**: each bulleted block below is the payload for an `Agent(subagent_type: "<agent-name>", run_in_background: true, prompt: "...")` call. Fields under the bullets become `key: value` lines inside the prompt body; `run_in_background: true` is an Agent-tool parameter (not a prompt field); `subagent_type` is implied by the sub-phase header (A-1 → `paper-hunter`, A-1.5 → `abstract-indexer`, A-2 → `paper-triage`, A-3 → `paper-summarizer`, A-4 → `rag-curator`).
 
-The main session owns the chain. For each of A-1, A-2, A-3, A-4, dispatch one Agent with `run_in_background: true`, wait for task-notification, verify the expected artifact exists, then `stage-advance --to <next-subphase>` before dispatching the next.
+The main session owns the chain. For each of A-1, A-1.5, A-2, A-3, A-4, dispatch one Agent with `run_in_background: true`, wait for task-notification, verify the expected artifact exists, then `stage-advance --to <next-subphase>` before dispatching the next.
 
 **A-1 — paper-hunter (execute)**
 
@@ -155,6 +155,37 @@ After task-notification, verify that the set of `papers/metadata/**/*.raw.md` fi
 POST_A1_RAW_COUNT=$(find papers/metadata -name '*.raw.md' 2>/dev/null | wc -l)
 test "$POST_A1_RAW_COUNT" -gt "$PRE_A1_RAW_COUNT" \
     || { echo "paper-hunter did not collect any new raw.md"; exit 6; }
+```
+
+Advance:
+```bash
+python3 .../loop_state.py stage-advance --to A-1.5
+```
+
+**A-1.5 — abstract-indexer**
+
+Incrementally embeds every new or changed `papers/metadata/**/*.raw.md` into the ChromaDB `abstracts` collection. paper-triage (A-2) uses this collection for its dense-retrieval pre-filter. Without A-1.5, A-2 would exit 5.
+
+Before dispatch, snapshot the abstracts manifest file count so we can verify growth:
+
+```bash
+PRE_A15_COUNT=$(python3 -c "
+import json, os
+p = 'papers/vector_db/abstracts_manifest.json'
+print(len(json.load(open(p)).get('files', {})) if os.path.isfile(p) else 0)
+" )
+```
+
+Dispatch `abstract-indexer` with:
+- `run_in_background: true`
+- `stage: papers`, `slug`, `stage_version`
+
+After task-notification, verify the manifest grew (or remained equal only if A-1 emitted no new raw.md — diff against `$PRE_A1_RAW_COUNT` vs `$POST_A1_RAW_COUNT` to decide):
+
+```bash
+POST_A15_COUNT=$(python3 -c "import json; print(len(json.load(open('papers/vector_db/abstracts_manifest.json')).get('files', {})))")
+test "$POST_A15_COUNT" -ge "$PRE_A15_COUNT" \
+    || { echo "abstract-indexer did not preserve/grow manifest ($PRE_A15_COUNT → $POST_A15_COUNT)"; exit 10; }
 ```
 
 Advance:
