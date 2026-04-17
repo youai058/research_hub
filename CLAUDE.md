@@ -77,7 +77,7 @@
 
 | Stage | 커맨드 | Phase A (Planning) | Phase C (Execution — STAGE_SUBPHASES) | 산출물 |
 |---|---|---|---|---|
-| `papers` | `/research-papers <topic>` | **Step 1.5 topic-refine (Socratic interview, main session)** → paper-hunter (mode=plan-only)가 직접 `research/plans/papers/<slug>/v<N>/PLAN.md`를 작성 (topic.json 기반) | 메인 세션이 sub-phase별 Agent(run_in_background=true)를 순차 dispatch: A-1 paper-hunter → A-2 paper-triage (`--topic-spec`) → A-3 paper-summarizer → A-4 rag-curator | `research/topics/<slug>.topic.json` + `papers/marp-summary/<V>/<Y>/*.md` + `research/reports/papers/<slug>/v<N>/{Report.md, Report.slides.md}` |
+| `papers` | `/research-papers <topic>` | **Step 1.5 topic-refine (Socratic interview, main session)** → paper-hunter (mode=plan-only)가 직접 `research/plans/papers/<slug>/v<N>/PLAN.md`를 작성 (topic.json 기반) | 메인 세션이 sub-phase별 Agent(run_in_background=true)를 순차 dispatch: A-1 paper-hunter → A-1.5 abstract-indexer → A-2 paper-triage (`--topic-spec`) → A-3 paper-summarizer → A-4 rag-curator | `research/topics/<slug>.topic.json` + `papers/marp-summary/<V>/<Y>/*.md` + `research/reports/papers/<slug>/v<N>/{Report.md, Report.slides.md}` |
 | `qa` | `/research-qa <slug> <question>` | answer-formulator (mode=plan-only)가 직접 `research/plans/qa/<slug>/v<N>/PLAN.md`를 작성 (hybrid_query dry-run, 답변 본문 금지) | 메인 세션이 sub-phase별 Agent(run_in_background=true)를 순차 dispatch: B-1 answer-formulator (Direct Answer + Evidence Chain 3–7) → B-2 critic (+ codex-reviewer 병렬 4축) | `research/answers/`·`research/critiques/` + `research/reports/qa/<slug>/v<N>/{Report.md, Report.slides.md}` |
 | `experiments` | `/research-experiments <slug>` | experiment-planner (mode=plan-only)가 직접 `research/plans/experiments/<slug>/v<N>/PLAN.md`를 작성 (Evidence↔Experiment 1:1, Expected Under / If Wrong 수치) | 메인 세션이 sub-phase별 Agent(run_in_background=true)를 순차 dispatch: `experiment-impl`: E-1 code-implementer → E-2 implementation-verifier → E-3 codex-reviewer → smoke test; 후속 `experiment-report` 스킬 | `experiments/<slug>/{code,configs,run.sh,IMPL_MAP.md}` + `research/reports/experiments/<slug>/v<N>/{Report.md, Report.slides.md}` |
 | `analyze` | `/research-analyze <slug>` | results-analyst (mode=plan-only)가 직접 `research/plans/analyze/<slug>/v<N>/PLAN.md`를 작성 (verdict 규칙·REFUTED 4-way 분류·revision seed 포맷) | 메인 세션이 sub-phase별 Agent(run_in_background=true)를 순차 dispatch: F-1 results-analyst → F-2 codex-reviewer | `research/diagnoses/<slug>.md` + `research/reports/analyze/<slug>/v<N>/{Report.md, Report.slides.md}` |
@@ -172,7 +172,7 @@
 
 ## 7. 에이전트 팀 구성
 
-13 에이전트 (연구 루프 11 + codex-reviewer + harness-engineer) + phase 매핑 표는 `docs/harness-layout.md` 참조. 상세 워크플로우는 각 stage 슬래시 커맨드(`/research-papers`, `/research-qa`, `/research-experiments`, `/research-analyze`) 및 `CLAUDE.md §4.2` 참조.
+14 에이전트 (연구 루프 12 + codex-reviewer + harness-engineer) + phase 매핑 표는 `docs/harness-layout.md` 참조. 상세 워크플로우는 각 stage 슬래시 커맨드(`/research-papers`, `/research-qa`, `/research-experiments`, `/research-analyze`) 및 `CLAUDE.md §4.2` 참조.
 
 ---
 
