@@ -27,3 +27,30 @@ def test_T8_unknown_sub_phase(tmp_path):
     result = run(["verify", "BOGUS", "--slug", "x"], tmp_path)
     assert result.returncode == 2
     assert "unknown sub_phase" in result.stderr.lower()
+
+
+def _mk(root: Path, rel: str, body: str = "x") -> Path:
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(body)
+    return p
+
+
+def test_T1_default_ok(tmp_path):
+    # snapshot B-1 → write research/answers/x.md → verify
+    (tmp_path / "research/answers").mkdir(parents=True)
+    snap = run(["snapshot", "B-1", "--slug", "demo"], tmp_path)
+    assert snap.returncode == 0, snap.stderr
+    _mk(tmp_path, "research/answers/2026-04-19_demo.md")
+    ver = run(["verify", "B-1", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 0, ver.stderr
+    assert "B-1: OK" in ver.stdout
+
+
+def test_T2_default_fail(tmp_path):
+    (tmp_path / "research/answers").mkdir(parents=True)
+    run(["snapshot", "B-1", "--slug", "demo"], tmp_path, check=True)
+    # no artifact written
+    ver = run(["verify", "B-1", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 9
+    assert "did not emit an answer file" in ver.stderr
