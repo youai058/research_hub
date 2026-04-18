@@ -93,3 +93,28 @@ def test_t4_bogus_mode_warns_and_falls_back_to_full(tmp_path: Path):
     # stdout still emits full body
     assert "**Rule**:" in r.stdout
     assert "**Why**:" in r.stdout
+
+
+def test_t5_missing_lessons_md(tmp_path: Path):
+    # Do not write lessons.md. Do create docs/ so ROOT is valid.
+    (tmp_path / "docs").mkdir()
+    r = _run("titles", tmp_path)
+    assert r.returncode == 0, r.stderr
+    assert "global: (docs/lessons.md missing)" in r.stdout
+
+
+def test_t7_domain_counts_emitted_in_both_modes(tmp_path: Path):
+    domains = {
+        "lessons-paper":    "## 2026-01-01 — e1\nbody\n\n## 2026-01-02 — e2\nbody\n",
+        "lessons-research": "## 2026-01-01 — e1\nbody\n",
+        "lessons-impl":     "",
+        "lessons-analysis": "## 2026-01-01 — e1\nbody\n## 2026-01-02 — e2\nbody\n## 2026-01-03 — e3\nbody\n",
+    }
+    _write_fixture(tmp_path, THREE_ENTRIES, domains)
+    for mode in ("full", "titles"):
+        r = _run(mode, tmp_path)
+        assert r.returncode == 0, r.stderr
+        assert "lessons-paper: 2 entries" in r.stdout, f"mode={mode}"
+        assert "lessons-research: 1 entries" in r.stdout, f"mode={mode}"
+        assert "lessons-impl: 0 entries" in r.stdout, f"mode={mode}"
+        assert "lessons-analysis: 3 entries" in r.stdout, f"mode={mode}"
