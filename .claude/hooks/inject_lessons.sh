@@ -64,8 +64,47 @@ PY
 }
 
 emit_titles() {
-  # Placeholder — real implementation arrives in Task 4.
-  emit_full
+  if [[ -f "$GLOBAL" ]]; then
+    python3 - "$GLOBAL" <<'PY'
+import re, sys
+path = sys.argv[1]
+try:
+    txt = open(path, encoding="utf-8").read()
+except Exception:
+    print("lessons.md: unreadable")
+    sys.exit(0)
+
+parts = re.split(r"(?m)^## (\d{4}-\d{2}-\d{2}[^\n]*)$", txt)
+pairs = []
+for i in range(1, len(parts), 2):
+    heading = parts[i].strip()
+    pairs.append(heading)
+
+if not pairs:
+    print("global: (no dated entries)")
+    sys.exit(0)
+
+recent = pairs[-3:]
+print(f"global: {len(pairs)} entries — last {len(recent)} titles:")
+for heading in recent:
+    # heading format: "YYYY-MM-DD — Title phrase" or "YYYY-MM-DD" alone
+    date = heading[:10]
+    rest = heading[10:].lstrip()
+    if rest.startswith("—"):
+        title = rest.lstrip("—").strip()
+    elif rest.startswith("-"):
+        title = rest.lstrip("-").strip()
+    else:
+        title = rest.strip()
+    if title:
+        print(f"- {date}: {title}")
+    else:
+        print(f"- {date}")
+print("(Read docs/lessons.md for full bodies)")
+PY
+  else
+    echo "global: (docs/lessons.md missing)"
+  fi
 }
 
 emit_domain_counts() {

@@ -60,3 +60,18 @@ def test_t1_full_mode_emits_full_body(tmp_path: Path):
     assert "**Why**:" in r.stdout
     assert "**When to apply**:" in r.stdout
     assert "global: 3 entries total, showing last 3" in r.stdout
+
+
+def test_t2_titles_mode_emits_compact_titles(tmp_path: Path):
+    _write_fixture(tmp_path, THREE_ENTRIES)
+    r = _run("titles", tmp_path)
+    assert r.returncode == 0, r.stderr
+    assert "last 3 titles:" in r.stdout
+    assert "- 2026-04-15: Alpha Rule Title" in r.stdout
+    assert "- 2026-04-16: Beta Rule Title" in r.stdout
+    assert "- 2026-04-17: Gamma Rule Title" in r.stdout
+    # body labels must NOT leak into titles mode
+    assert "**Why**:" not in r.stdout
+    assert "**When to apply**:" not in r.stdout
+    # but the closing pointer line should be there
+    assert "(Read docs/lessons.md for full bodies)" in r.stdout
