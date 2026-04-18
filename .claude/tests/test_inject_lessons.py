@@ -1,0 +1,62 @@
+# .claude/tests/test_inject_lessons.py
+"""Tests for .claude/hooks/inject_lessons.sh (full/titles modes + fallbacks).
+
+Each test builds a hermetic fixture tree in tmp_path and invokes the hook
+script with RESEARCH_HUB_ROOT=tmp_path. This isolates the test from the
+real repo's docs/lessons.md.
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+HOOK = REPO_ROOT / ".claude" / "hooks" / "inject_lessons.sh"
+
+
+def _run(mode: str | None, root: Path) -> subprocess.CompletedProcess:
+    cmd = [str(HOOK)] + ([mode] if mode is not None else [])
+    env = {**os.environ, "RESEARCH_HUB_ROOT": str(root)}
+    return subprocess.run(cmd, capture_output=True, text=True, env=env)
+
+
+def _write_fixture(root: Path, lessons_body: str | None = None,
+                   domains: dict[str, str] | None = None) -> None:
+    docs = root / "docs"
+    docs.mkdir(parents=True, exist_ok=True)
+    if lessons_body is not None:
+        (docs / "lessons.md").write_text(lessons_body, encoding="utf-8")
+    for name, body in (domains or {}).items():
+        (docs / f"{name}.md").write_text(body, encoding="utf-8")
+
+
+THREE_ENTRIES = """# Lessons
+
+## 2026-04-15 — Alpha Rule Title
+- **Rule**: alpha rule body
+- **Why**: alpha why
+- **When to apply**: alpha when
+
+## 2026-04-16 — Beta Rule Title
+- **Rule**: beta rule body
+- **Why**: beta why
+- **When to apply**: beta when
+
+## 2026-04-17 — Gamma Rule Title
+- **Rule**: gamma rule body
+- **Why**: gamma why
+- **When to apply**: gamma when
+"""
+
+
+def test_t1_full_mode_emits_full_body(tmp_path: Path):
+    _write_fixture(tmp_path, THREE_ENTRIES)
+    r = _run("full", tmp_path)
+    assert r.returncode == 0, r.stderr
+    assert "**Rule**:" in r.stdout
+    assert "**Why**:" in r.stdout
+    assert "**When to apply**:" in r.stdout
+    assert "global: 3 entries total, showing last 3" in r.stdout
