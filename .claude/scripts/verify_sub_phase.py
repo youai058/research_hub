@@ -50,6 +50,9 @@ SUB_PHASES: dict[str, dict] = {
               "on_fail": ("abstract-indexer did not preserve/grow manifest", 10)},
     "A-2":   {"glob": "research/topics/{slug}.md",
               "on_fail": ("paper-triage did not append a log line", 5)},
+    "A-3":   {"glob": "papers/marp-summary/**/*.md",
+              "mode": "batch",
+              "on_fail": ("paper-summarizer batch produced no summary", 9)},
     "A-4":   {"glob": "papers/vector_db/manifest.json",
               "mode": "mtime",
               "on_fail": ("rag-curator did not grow manifest", 7)},
@@ -178,6 +181,8 @@ def _do_verify(args, spec: dict, root: Path) -> int:
         marker = "touched"
     elif spec.get("expect") == "no-new":
         marker = "no new artifacts"
+    elif mode == "batch":
+        marker = f"batch {args.batch_i}: +{post_count - pre['count']} artifacts"
     else:
         marker = f"+{post_count - pre['count']} artifacts"
     print(f"{args.sub_phase_id}: OK ({marker})")
