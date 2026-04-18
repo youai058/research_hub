@@ -118,3 +118,28 @@ def test_t7_domain_counts_emitted_in_both_modes(tmp_path: Path):
         assert "lessons-research: 1 entries" in r.stdout, f"mode={mode}"
         assert "lessons-impl: 0 entries" in r.stdout, f"mode={mode}"
         assert "lessons-analysis: 3 entries" in r.stdout, f"mode={mode}"
+
+
+NO_DASH_ENTRIES = """# Lessons
+
+## 2026-05-01
+Body paragraph without em-dash heading.
+
+## 2026-05-02 - ascii dash title
+Body.
+
+## 2026-05-03 — proper em-dash title
+Body.
+"""
+
+
+def test_t6_heading_without_em_dash(tmp_path: Path):
+    _write_fixture(tmp_path, NO_DASH_ENTRIES)
+    r = _run("titles", tmp_path)
+    assert r.returncode == 0, r.stderr
+    # date-only heading should still produce a line (no trailing colon garbage)
+    assert "- 2026-05-01" in r.stdout
+    # ascii dash is accepted as separator
+    assert "- 2026-05-02: ascii dash title" in r.stdout
+    # em-dash path still works
+    assert "- 2026-05-03: proper em-dash title" in r.stdout
