@@ -143,3 +143,23 @@ def test_T5_E3_missing_verdict(tmp_path):
     ver = run(["verify", "E-3", "--slug", "demo"], tmp_path)
     assert ver.returncode == 14
     assert "(E-3)" in ver.stderr
+
+
+def test_T7_A3_batch(tmp_path):
+    ms = tmp_path / "papers/marp-summary"
+    ms.mkdir(parents=True)
+    # Batch 0
+    run(["snapshot", "A-3", "--slug", "demo", "--batch-i", "0"],
+        tmp_path, check=True)
+    (ms / "p1.md").write_text("x")
+    v0 = run(["verify", "A-3", "--slug", "demo", "--batch-i", "0"], tmp_path)
+    assert v0.returncode == 0, v0.stderr
+    # Batch 1
+    run(["snapshot", "A-3", "--slug", "demo", "--batch-i", "1"],
+        tmp_path, check=True)
+    (ms / "p2.md").write_text("x")
+    v1 = run(["verify", "A-3", "--slug", "demo", "--batch-i", "1"], tmp_path)
+    assert v1.returncode == 0, v1.stderr
+    # Per-batch snapshots are independent files
+    assert Path("/tmp/.verify_A-3_demo_b0.json").exists()
+    assert Path("/tmp/.verify_A-3_demo_b1.json").exists()
