@@ -75,3 +75,21 @@ def test_t2_titles_mode_emits_compact_titles(tmp_path: Path):
     assert "**When to apply**:" not in r.stdout
     # but the closing pointer line should be there
     assert "(Read docs/lessons.md for full bodies)" in r.stdout
+
+
+def test_t3_empty_arg_falls_back_to_full(tmp_path: Path):
+    _write_fixture(tmp_path, THREE_ENTRIES)
+    r = _run(None, tmp_path)  # no positional arg
+    assert r.returncode == 0, r.stderr
+    assert "**Rule**:" in r.stdout
+    assert "**Why**:" in r.stdout
+
+
+def test_t4_bogus_mode_warns_and_falls_back_to_full(tmp_path: Path):
+    _write_fixture(tmp_path, THREE_ENTRIES)
+    r = _run("bogus", tmp_path)
+    assert r.returncode == 0, r.stderr
+    assert "unknown mode 'bogus'" in r.stderr
+    # stdout still emits full body
+    assert "**Rule**:" in r.stdout
+    assert "**Why**:" in r.stdout
