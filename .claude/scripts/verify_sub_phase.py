@@ -62,6 +62,9 @@ SUB_PHASES: dict[str, dict] = {
     "E-1":   {"glob": "experiments/{slug}/code/**/*",
               "extra_required": ["experiments/{slug}/IMPL_MAP.md"],
               "on_fail": ("code-implementer did not add code or IMPL_MAP", 12)},
+    "E-2":   {"glob": "experiments/{slug}/qa_fail_*.md",
+              "expect": "no-new",
+              "on_fail": ("implementation-verifier emitted qa_fail_*.md", 13)},
     "F-1":   {"glob": "research/diagnoses/{slug}.md",
               "extra_required": ["research/diagnoses/{slug}.html"],
               "on_fail": ("results-analyst did not emit diagnosis", 15)},
@@ -123,13 +126,21 @@ def _do_verify(args, spec: dict, root: Path) -> int:
         pre_max = max(pre_mtimes.values()) if pre_mtimes else 0.0
         if post_max <= pre_max:
             return _fail(spec)
+    elif spec.get("expect") == "no-new":
+        if post_count > pre["count"]:
+            return _fail(spec)
     elif post_count <= pre["count"]:
         return _fail(spec)
     for extra in spec.get("extra_required", []):
         rp = root / extra.format(slug=args.slug)
         if not rp.exists():
             return _fail(spec, suffix=f" (missing {extra.format(slug=args.slug)})")
-    marker = "touched" if mode == "mtime" else f"+{post_count - pre['count']} artifacts"
+    if mode == "mtime":
+        marker = "touched"
+    elif spec.get("expect") == "no-new":
+        marker = "no new artifacts"
+    else:
+        marker = f"+{post_count - pre['count']} artifacts"
     print(f"{args.sub_phase_id}: OK ({marker})")
     return 0
 
