@@ -1,14 +1,28 @@
 #!/usr/bin/env bash
-# UserPromptSubmit hook — inject the most recent lessons.md entries into the
-# session so the agent is reminded of current rules without having to Read
-# the whole file. Stdout is appended to the user prompt context.
+# UserPromptSubmit / SessionStart hook — inject lessons.md context.
 #
-# - Global lessons (docs/lessons.md): inject last 3 entries (full body).
-# - Domain lessons (lessons-paper/research/impl/analysis): count only,
-#   to keep the injected block small.
+# Usage: inject_lessons.sh [full|titles]
+#   - full   : emit last 3 entries with full body (SessionStart default).
+#   - titles : emit last 3 entries as date + title line only (UserPromptSubmit).
+#   - (unset or unknown) : fall back to `full` (safe default).
+#
+# Env override for tests:
+#   - RESEARCH_HUB_ROOT : absolute path that replaces the auto-computed ROOT.
+#
+# Stdout is appended to the user prompt context.
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+MODE="${1:-full}"
+if [[ "$MODE" != "full" && "$MODE" != "titles" ]]; then
+  echo "inject_lessons.sh: unknown mode '$MODE', defaulting to full" >&2
+  MODE="full"
+fi
+
+if [[ -n "${RESEARCH_HUB_ROOT:-}" ]]; then
+  ROOT="$RESEARCH_HUB_ROOT"
+else
+  ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+fi
 GLOBAL="$ROOT/docs/lessons.md"
 
 echo "<research-hub-lessons>"
