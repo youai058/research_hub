@@ -27,8 +27,10 @@ convention as .claude/hooks/inject_lessons.sh).
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
+import time
 from pathlib import Path
 
 
@@ -40,9 +42,77 @@ def _root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
-# SUB_PHASES will be populated in Task 2+.
-# Each entry: { "snapshot": <callable>, "verify": <callable> }
-SUB_PHASES: dict[str, dict] = {}
+SUB_PHASES: dict[str, dict] = {
+    "A-1":   {"glob": "papers/metadata/**/*.raw.md",
+              "on_fail": ("paper-hunter did not collect any new raw.md", 6)},
+    "A-2":   {"glob": "research/topics/{slug}.md",
+              "on_fail": ("paper-triage did not append a log line", 5)},
+    "B-1":   {"glob": "research/answers/*.md",
+              "on_fail": ("answer-formulator did not emit an answer file", 9)},
+    "B-2-critic": {"glob": "research/critiques/*.md",
+                   "on_fail": ("critic did not emit a critique file", 10)},
+    "B-2-codex":  {"glob": "research/reviews/qa_{slug}_codex_review.md",
+                   "on_fail": ("codex-reviewer did not emit a review file", 11)},
+    "F-1":   {"glob": "research/diagnoses/{slug}.md",
+              "extra_required": ["research/diagnoses/{slug}.html"],
+              "on_fail": ("results-analyst did not emit diagnosis", 15)},
+}
+
+
+def _snapshot_path(sub_phase_id: str, slug: str, batch_i: int | None) -> Path:
+    suffix = f"_b{batch_i}" if batch_i is not None else ""
+    return Path(f"/tmp/.verify_{sub_phase_id}_{slug}{suffix}.json")
+
+
+def _resolve_glob(pattern: str, slug: str, root: Path) -> list[Path]:
+    resolved = pattern.format(slug=slug)
+    if "**" in resolved or "*" in resolved or "?" in resolved:
+        return sorted(root.glob(resolved))
+    p = root / resolved
+    return [p] if p.exists() else []
+
+
+def _do_snapshot(args, spec: dict, root: Path) -> int:
+    paths = _resolve_glob(spec["glob"], args.slug, root)
+    data = {
+        "sub_phase": args.sub_phase_id,
+        "slug": args.slug,
+        "glob": spec["glob"],
+        "paths": [str(p) for p in paths],
+        "count": len(paths),
+        "mtimes": {str(p): p.stat().st_mtime for p in paths if p.exists()},
+        "batch_i": args.batch_i,
+        "ts": time.time(),
+    }
+    _snapshot_path(args.sub_phase_id, args.slug, args.batch_i).write_text(
+        json.dumps(data)
+    )
+    return 0
+
+
+def _fail(spec: dict, suffix: str = "") -> int:
+    msg, code = spec["on_fail"]
+    print(f"{msg}{suffix}", file=sys.stderr)
+    return code
+
+
+def _do_verify(args, spec: dict, root: Path) -> int:
+    snap_p = _snapshot_path(args.sub_phase_id, args.slug, args.batch_i)
+    if not snap_p.exists():
+        print(f"missing snapshot — run `snapshot {args.sub_phase_id}` first",
+              file=sys.stderr)
+        return 2
+    pre = json.loads(snap_p.read_text())
+    post_paths = _resolve_glob(spec["glob"], args.slug, root)
+    post_count = len(post_paths)
+    if post_count <= pre["count"]:
+        return _fail(spec)
+    for extra in spec.get("extra_required", []):
+        rp = root / extra.format(slug=args.slug)
+        if not rp.exists():
+            return _fail(spec, suffix=f" (missing {extra.format(slug=args.slug)})")
+    print(f"{args.sub_phase_id}: OK (+{post_count - pre['count']} artifacts)")
+    return 0
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -74,8 +144,13 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
 
-    # Dispatch stubbed — will be wired up in later tasks.
-    return 0
+    spec = SUB_PHASES[args.sub_phase_id]
+    root = _root()
+    if args.cmd == "snapshot":
+        return _do_snapshot(args, spec, root)
+    if args.cmd == "verify":
+        return _do_verify(args, spec, root)
+    return 2
 
 
 if __name__ == "__main__":
