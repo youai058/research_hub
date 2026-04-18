@@ -95,3 +95,19 @@ def test_T_E1_extra_required(tmp_path):
     (code_dir / "another.py").write_text("x")
     ver2 = run(["verify", "E-1", "--slug", "demo"], tmp_path)
     assert ver2.returncode == 0, ver2.stderr
+
+
+def test_T6_E2_no_new_ok(tmp_path):
+    (tmp_path / "experiments/demo").mkdir(parents=True)
+    run(["snapshot", "E-2", "--slug", "demo"], tmp_path, check=True)
+    ver = run(["verify", "E-2", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 0, ver.stderr
+
+
+def test_T6b_E2_no_new_fail(tmp_path):
+    (tmp_path / "experiments/demo").mkdir(parents=True)
+    run(["snapshot", "E-2", "--slug", "demo"], tmp_path, check=True)
+    (tmp_path / "experiments/demo/qa_fail_20260419.md").write_text("fail")
+    ver = run(["verify", "E-2", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 13
+    assert "emitted qa_fail" in ver.stderr
