@@ -45,8 +45,14 @@ def _root() -> Path:
 SUB_PHASES: dict[str, dict] = {
     "A-1":   {"glob": "papers/metadata/**/*.raw.md",
               "on_fail": ("paper-hunter did not collect any new raw.md", 6)},
+    "A-1.5": {"glob": "papers/vector_db/abstracts_manifest.json",
+              "mode": "mtime",
+              "on_fail": ("abstract-indexer did not preserve/grow manifest", 10)},
     "A-2":   {"glob": "research/topics/{slug}.md",
               "on_fail": ("paper-triage did not append a log line", 5)},
+    "A-4":   {"glob": "papers/vector_db/manifest.json",
+              "mode": "mtime",
+              "on_fail": ("rag-curator did not grow manifest", 7)},
     "B-1":   {"glob": "research/answers/*.md",
               "on_fail": ("answer-formulator did not emit an answer file", 9)},
     "B-2-critic": {"glob": "research/critiques/*.md",
@@ -105,13 +111,23 @@ def _do_verify(args, spec: dict, root: Path) -> int:
     pre = json.loads(snap_p.read_text())
     post_paths = _resolve_glob(spec["glob"], args.slug, root)
     post_count = len(post_paths)
-    if post_count <= pre["count"]:
+    mode = spec.get("mode", "default")
+    if mode == "mtime":
+        if not post_paths:
+            return _fail(spec, suffix=" (file missing)")
+        pre_mtimes = pre.get("mtimes", {})
+        post_max = max(p.stat().st_mtime for p in post_paths)
+        pre_max = max(pre_mtimes.values()) if pre_mtimes else 0.0
+        if post_max <= pre_max:
+            return _fail(spec)
+    elif post_count <= pre["count"]:
         return _fail(spec)
     for extra in spec.get("extra_required", []):
         rp = root / extra.format(slug=args.slug)
         if not rp.exists():
             return _fail(spec, suffix=f" (missing {extra.format(slug=args.slug)})")
-    print(f"{args.sub_phase_id}: OK (+{post_count - pre['count']} artifacts)")
+    marker = "touched" if mode == "mtime" else f"+{post_count - pre['count']} artifacts"
+    print(f"{args.sub_phase_id}: OK ({marker})")
     return 0
 
 

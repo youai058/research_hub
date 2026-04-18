@@ -54,3 +54,27 @@ def test_T2_default_fail(tmp_path):
     ver = run(["verify", "B-1", "--slug", "demo"], tmp_path)
     assert ver.returncode == 9
     assert "did not emit an answer file" in ver.stderr
+
+
+def test_T_mtime_ok(tmp_path):
+    # A-4 uses mode=mtime on papers/vector_db/manifest.json
+    manifest = tmp_path / "papers/vector_db/manifest.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text("{}")
+    old = manifest.stat().st_mtime - 10
+    os.utime(manifest, (old, old))
+    run(["snapshot", "A-4", "--slug", "demo"], tmp_path, check=True)
+    manifest.write_text('{"files": {"a": "h"}}')  # touches mtime to now
+    ver = run(["verify", "A-4", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 0, ver.stderr
+
+
+def test_T_mtime_fail(tmp_path):
+    manifest = tmp_path / "papers/vector_db/manifest.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text("{}")
+    run(["snapshot", "A-4", "--slug", "demo"], tmp_path, check=True)
+    # do not touch manifest
+    ver = run(["verify", "A-4", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 7
+    assert "did not grow manifest" in ver.stderr
