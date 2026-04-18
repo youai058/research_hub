@@ -111,3 +111,35 @@ def test_T6b_E2_no_new_fail(tmp_path):
     ver = run(["verify", "E-2", "--slug", "demo"], tmp_path)
     assert ver.returncode == 13
     assert "emitted qa_fail" in ver.stderr
+
+
+def _write_review(root: Path, rel: str, verdict: str | None):
+    fm = f"---\nverdict: {verdict}\n---\nbody\n" if verdict else "---\nno verdict\n---\nbody\n"
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(fm)
+
+
+def test_T3_E3_approve(tmp_path):
+    run(["snapshot", "E-3", "--slug", "demo"], tmp_path, check=True)
+    _write_review(tmp_path, "research/reviews/experiments_demo_codex_review.md", "approve")
+    ver = run(["verify", "E-3", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 0, ver.stderr
+    assert "verdict: approve" in ver.stdout
+
+
+def test_T4_E3_reject(tmp_path):
+    # reject is not a script failure — exit 0 and print verdict for main-session Stop-rule
+    run(["snapshot", "E-3", "--slug", "demo"], tmp_path, check=True)
+    _write_review(tmp_path, "research/reviews/experiments_demo_codex_review.md", "reject")
+    ver = run(["verify", "E-3", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 0, ver.stderr
+    assert "verdict: reject" in ver.stdout
+
+
+def test_T5_E3_missing_verdict(tmp_path):
+    run(["snapshot", "E-3", "--slug", "demo"], tmp_path, check=True)
+    _write_review(tmp_path, "research/reviews/experiments_demo_codex_review.md", None)
+    ver = run(["verify", "E-3", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 14
+    assert "(E-3)" in ver.stderr

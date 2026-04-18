@@ -65,9 +65,15 @@ SUB_PHASES: dict[str, dict] = {
     "E-2":   {"glob": "experiments/{slug}/qa_fail_*.md",
               "expect": "no-new",
               "on_fail": ("implementation-verifier emitted qa_fail_*.md", 13)},
+    "E-3":   {"glob": "research/reviews/experiments_{slug}_codex_review.md",
+              "verdict_parse": True,
+              "on_fail": ("codex-reviewer did not emit a review file (E-3)", 14)},
     "F-1":   {"glob": "research/diagnoses/{slug}.md",
               "extra_required": ["research/diagnoses/{slug}.html"],
               "on_fail": ("results-analyst did not emit diagnosis", 15)},
+    "F-2":   {"glob": "research/reviews/analyze_{slug}_codex_review.md",
+              "verdict_parse": True,
+              "on_fail": ("codex-reviewer did not emit a review file (F-2)", 16)},
 }
 
 
@@ -108,6 +114,31 @@ def _fail(spec: dict, suffix: str = "") -> int:
     return code
 
 
+VALID_VERDICTS = {"approve", "approve_with_revisions", "reject"}
+
+
+def _parse_verdict(review_path: Path) -> str | None:
+    """Parse YAML frontmatter `verdict:` key. Returns the value if it is one
+    of VALID_VERDICTS, else None (caller treats as failure).
+    """
+    if not review_path.exists():
+        return None
+    in_fm = False
+    seen_open = False
+    for raw in review_path.read_text().splitlines():
+        line = raw.rstrip()
+        if line == "---":
+            if not seen_open:
+                seen_open = True
+                in_fm = True
+                continue
+            break
+        if in_fm and line.startswith("verdict:"):
+            val = line.split(":", 1)[1].strip()
+            return val if val in VALID_VERDICTS else None
+    return None
+
+
 def _do_verify(args, spec: dict, root: Path) -> int:
     snap_p = _snapshot_path(args.sub_phase_id, args.slug, args.batch_i)
     if not snap_p.exists():
@@ -118,6 +149,14 @@ def _do_verify(args, spec: dict, root: Path) -> int:
     post_paths = _resolve_glob(spec["glob"], args.slug, root)
     post_count = len(post_paths)
     mode = spec.get("mode", "default")
+    if spec.get("verdict_parse"):
+        if not post_paths:
+            return _fail(spec)
+        verdict = _parse_verdict(post_paths[0])
+        if verdict is None:
+            return _fail(spec, suffix=" — missing or invalid `verdict:` frontmatter")
+        print(f"{args.sub_phase_id}: OK (verdict: {verdict})")
+        return 0
     if mode == "mtime":
         if not post_paths:
             return _fail(spec, suffix=" (file missing)")
