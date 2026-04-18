@@ -78,3 +78,20 @@ def test_T_mtime_fail(tmp_path):
     ver = run(["verify", "A-4", "--slug", "demo"], tmp_path)
     assert ver.returncode == 7
     assert "did not grow manifest" in ver.stderr
+
+
+def test_T_E1_extra_required(tmp_path):
+    code_dir = tmp_path / "experiments/demo/code"
+    code_dir.mkdir(parents=True)
+    run(["snapshot", "E-1", "--slug", "demo"], tmp_path, check=True)
+    (code_dir / "run.py").write_text("print(1)")
+    # Missing IMPL_MAP.md → fail
+    ver = run(["verify", "E-1", "--slug", "demo"], tmp_path)
+    assert ver.returncode == 12
+    assert "IMPL_MAP" in ver.stderr
+    # Now add IMPL_MAP and re-snapshot+verify
+    (tmp_path / "experiments/demo/IMPL_MAP.md").write_text("# map")
+    run(["snapshot", "E-1", "--slug", "demo"], tmp_path, check=True)
+    (code_dir / "another.py").write_text("x")
+    ver2 = run(["verify", "E-1", "--slug", "demo"], tmp_path)
+    assert ver2.returncode == 0, ver2.stderr
